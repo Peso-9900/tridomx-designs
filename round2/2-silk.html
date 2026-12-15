@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIDOMX — حرير</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:#F6EFE6;color:#241C16;
+  font-family:'Almarai',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(120% 55% at 18% -8%,#FFFDF8 0%,rgba(255,253,248,0) 62%),
+    radial-gradient(95% 45% at 85% 6%,#EBDCCA 0%,rgba(235,220,202,0) 60%),
+    repeating-linear-gradient(102deg,rgba(255,255,255,.55) 0 2px,rgba(205,180,152,.14) 2px 5px,rgba(255,255,255,0) 5px 11px),
+    linear-gradient(180deg,#F8F2E9,#F1E7DA 40%,#EFE4D6 100%);
+  background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-family:'Amiri',serif;font-weight:700;line-height:1.1}
+p{margin:0}ul{margin:0;padding:0;list-style:none}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:clamp(16px,4vw,34px)}
+#stage{position:relative;height:min(88vh,760px);min-height:520px;overflow:hidden;
+  background:linear-gradient(160deg,#FBF6EE,#EFE2D2 45%,#E3D2BE)}
+#cloth{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hero-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:3;font-size:11.5px;letter-spacing:.12em;
+  color:rgba(60,40,26,.55);background:rgba(255,252,246,.6);border:1px solid rgba(150,120,90,.28);padding:4px 14px;border-radius:20px;backdrop-filter:blur(4px)}
+.hint b{font-weight:700;color:rgba(60,40,26,.8)}
+.silk-edge{height:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.85) 0 3px,rgba(190,165,138,.5) 3px 6px);opacity:.6}
+.selvedge{height:32px;display:flex;align-items:center;gap:18px;overflow:hidden;
+  background:linear-gradient(180deg,#E8D9C6,#DFCEB8);border-bottom:1px solid rgba(120,90,60,.22)}
+.selvedge{justify-content:center}
+.selvedge span{font-size:10.5px;letter-spacing:.06em;color:#7A5C41;opacity:.85;white-space:nowrap}
+.selvedge span b{color:#3C2A1C;font-weight:700}
+.sec{padding-block:clamp(28px,4.6vw,54px)}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(16px,2.4vw,26px);flex-wrap:wrap}
+.sec-head .num{font-family:'Amiri',serif;font-size:clamp(20px,2.6vw,26px);color:#A8815C;letter-spacing:.06em}
+.sec-head h2{font-size:clamp(26px,3.8vw,38px);color:#2A2018}
+.sec-head .hint2{margin-inline-start:auto;font-size:12.5px;color:#8A6E55;border-bottom:1px solid rgba(168,129,92,.55);padding-bottom:2px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,rgba(140,110,80,.35),transparent)}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.3vw,14px)}
+.cat{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:3px;position:relative;overflow:hidden;
+  background:linear-gradient(148deg,#FFFDF9,#F3E8D9 58%,#EADCC9);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 22px -18px rgba(80,55,35,.8);
+  transition:transform .35s,box-shadow .35s}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.85) 48%,rgba(255,255,255,0) 62%);
+  transform:translateX(-120%);transition:transform .8s ease}
+.cat:hover{transform:translateY(-2px);box-shadow:0 14px 26px -18px rgba(80,55,35,.85)}
+.cat:hover::after{transform:translateX(120%)}
+.cat .n{font-family:'Amiri',serif;font-size:14px;color:#B08C64;min-width:20px}
+.cat .t{font-size:13px;font-weight:700;color:#33271D}
+.cat .c{margin-inline-start:auto;font-size:11px;color:#8A6E55;background:rgba(255,255,255,.75);padding:1px 7px;border-radius:20px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,20px)}
+.card{position:relative;overflow:hidden;border-radius:3px;background:linear-gradient(150deg,#FFFDFA,#F4EADC 60%,#EBDDCC);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 18px 34px -26px rgba(80,55,35,.9);
+  transition:transform .4s,box-shadow .4s}
+.card:hover{transform:translateY(-4px);box-shadow:0 26px 42px -26px rgba(80,55,35,.95)}
+.card .thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:#E7D8C5}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease}
+.card:hover .thumb img{transform:scale(1.05)}
+.card .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.55) 48%,rgba(255,255,255,0) 62%);
+  transform:translateX(-130%);transition:transform .9s ease}
+.card:hover .thumb::after{transform:translateX(130%)}
+.tags{position:absolute;top:9px;inset-inline-start:9px;display:flex;gap:6px;z-index:2}
+.tag{font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:20px;background:rgba(255,252,247,.92);color:#4A382A;border:1px solid rgba(150,120,90,.3)}
+.tag.gold{background:linear-gradient(135deg,#E8CFA6,#C79A63);color:#3A2716;border-color:#D2AC7C}
+.card .body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card .where{display:flex;justify-content:space-between;font-size:11px;color:#8A6E55}
+.card h3{font-family:'Almarai',sans-serif;font-weight:700;font-size:14px;line-height:1.55;color:#2C2118}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.price b{font-size:16.5px;font-weight:800;color:#231A13}
+.price s{font-size:11.5px;color:#A98C71}
+.meta{display:flex;gap:12px;font-size:11px;color:#8A6E55}
+.stores{display:grid;gap:9px}
+.store{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:3px;background:linear-gradient(120deg,rgba(255,253,249,.95),rgba(244,234,220,.9));
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 #fff inset,0 12px 24px -22px rgba(80,55,35,.9)}
+.store .rate{font-size:12px;color:#A8815C;min-width:46px;font-weight:700}
+.store b{font-size:14px;font-weight:700}
+.store .m{margin-inline-start:auto;font-size:11.5px;color:#8A6E55}
+.reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.reel{position:relative;aspect-ratio:9/16;border-radius:3px;overflow:hidden;display:flex;align-items:flex-end;padding:11px;
+  background:linear-gradient(200deg,#EFE2D1,#DCC9B2 60%,#CBB49A);border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 1px 0 #fff inset,0 16px 28px -24px rgba(80,55,35,.9)}
+.reel b{position:relative;z-index:2;font-size:12px;font-weight:700;line-height:1.5;color:#2C2118}
+.reel .d{position:absolute;top:9px;inset-inline-start:10px;font-size:10px;color:#7A5C41}
+.reel .play{position:absolute;top:9px;inset-inline-end:9px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,253,248,.9);color:#5A4028;font-size:10px;border:1px solid rgba(150,120,90,.3)}
+.offer{position:relative;overflow:hidden;border-radius:3px;padding:clamp(22px,4vw,44px);
+  background:linear-gradient(120deg,#FBF5EC,#EBDAC4 55%,#DCC7AE);border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 1px 0 #fff inset,0 22px 40px -30px rgba(80,55,35,.95)}
+.offer::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(102deg,rgba(255,255,255,.5) 0 2px,rgba(200,175,148,.12) 2px 5px,rgba(255,255,255,0) 5px 11px)}
+.offer h2{position:relative;font-size:clamp(28px,4.4vw,46px)}
+.offer p{position:relative;margin-top:10px;max-width:620px;font-size:14px;color:#4A382A;font-weight:300}
+.packs{position:relative;display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.pack{border:1px solid rgba(150,120,90,.35);border-radius:20px;padding:7px 15px;font-size:12.5px;background:rgba(255,253,248,.7);color:#3C2A1C}
+.pack b{display:block;font-size:9.5px;letter-spacing:.18em;color:#A8815C;font-weight:700}
+.btn{position:relative;display:inline-block;margin-top:22px;padding:12px 28px;border-radius:24px;font-weight:800;font-size:13.5px;color:#FFF9F1;
+  background:linear-gradient(135deg,#4A3626,#2C2118);box-shadow:0 12px 24px -14px rgba(44,33,24,.9);transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+footer{margin-top:clamp(28px,4vw,56px);padding-block:clamp(26px,4vw,44px);border-top:1px solid rgba(150,120,90,.28);background:linear-gradient(180deg,rgba(255,253,248,.5),rgba(230,216,198,.6))}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.fgrid h4{font-family:'Amiri',serif;font-size:18px;margin:0 0 8px;color:#33271D}
+.fgrid li{font-size:12.5px;color:#7A5C41;padding-block:3px}
+.foot-note{margin-top:24px;padding-top:14px;border-top:1px dashed rgba(150,120,90,.35);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;color:#8A6E55}
+.giant{font-family:'Amiri',serif;font-size:clamp(44px,12vw,132px);line-height:.9;text-align:center;margin-top:22px;color:#B99A78;opacity:.35;letter-spacing:.02em}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.reels{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.selvedge span:nth-child(n+4){display:none}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:1fr}
+  #stage{height:72vh;min-height:440px}.sec-head .hint2{margin-inline-start:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="selvedge"><span><b>TRIDOMX</b> · سوق الثقة</span><span>حسابات موثقة</span><span>متاجر منظمة</span><span>تواصل آمن</span><span>القاهرة · البحر الأحمر · الغردقة</span></div>
+<section id="stage">
+  <canvas id="cloth" aria-label="قماش حرير مكتوب عليه اسم الموقع"></canvas>
+  <img id="hero-fallback" alt="" hidden>
+  <div class="hint">اسحب بإيدك — <b>الحرير بيتحرك</b></div>
+</section>
+<div class="silk-edge"></div>
+<main>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">TRIDOMX — سوق الثقة، أول موقع موثق في مصر</h1>
+<section class="sec wrap" id="cats">
+  <div class="sec-head"><span class="num">01</span><h2>الأقسام</h2><a class="hint2" href="#ads">عرض الكل ←</a></div>
+  <div class="cats reveal" id="catList"></div>
+</section>
+<section class="sec wrap" id="ads">
+  <div class="sec-head"><span class="num">02</span><h2>إعلانات VIP</h2><a class="hint2" href="#offer">اشترك في VIP ←</a></div>
+  <div class="cards reveal" id="vipCards"></div>
+</section>
+<section class="sec wrap" id="stores">
+  <div class="sec-head"><span class="num">03</span><h2>متاجر قريبة ومميزة</h2><a class="hint2" href="#ads">عرض الكل ←</a></div>
+  <div class="stores reveal" id="storeList"></div>
+</section>
+<section class="sec wrap" id="reels">
+  <div class="sec-head"><span class="num">04</span><h2>فيديوهات ريلز مميزة</h2><a class="hint2" href="#offer">عرض الكل ←</a></div>
+  <div class="reels reveal" id="reelList"></div>
+</section>
+<section class="sec wrap" id="offer">
+  <div class="offer reveal">
+    <h2>عرض الإطلاق</h2>
+    <p>وثّق حسابك واحصل على المميزات مجاناً — عدد محدود. سجّل دخولك أو أنشئ حساباً مجانياً عشان تحفظ إعلاناتك، تراسل البائعين، وتظهر بثقة أكبر داخل TRIDOMX.</p>
+    <div class="packs">
+      <div class="pack"><b>PREMIUM</b>باقة بريميوم</div>
+      <div class="pack"><b>STORE</b>متجر احترافي</div>
+      <div class="pack"><b>FOLLOW</b>ميزة المتابعة</div>
+      <div class="pack"><b>FAV</b>حفظ الإعلانات</div>
+      <div class="pack"><b>CHAT</b>تواصل أسرع</div>
+    </div>
+    <a class="btn" href="#cats">إنشاء حساب مجاني</a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h4>TRIDOMX</h4><p style="font-size:12.5px;color:#7A5C41;max-width:320px">مستقبل التجارة الموثقة. سوق آمن وواضح للإعلانات، المتاجر، الريلز، والدعم داخل مصر.</p></div>
+      <div><h4>السوق</h4><ul><li>الإعلانات</li><li>المتاجر</li><li>الباقات</li><li>دليل البيع والشراء</li></ul></div>
+      <div><h4>الدعم</h4><ul><li>من نحن</li><li>كيف يعمل</li><li>اتصل بنا</li><li>الأمان</li></ul></div>
+    </div>
+    <div class="foot-note"><span>سوق الثقة — بيع وشراء بأمان</span><span>القاهرة · البحر الأحمر · الغردقة</span></div>
+    <div class="giant">TRIDOMX</div>
+  </div>
+</footer>
+<script>
+  var IMG="https://res.cloudinary.com/dfhixrtlq/image/upload/q_auto,f_auto,w_600/souq-images/";
+  var cats=["عقارات","المركبات","سياحة و سفر","خدمات طبية","الالكترونيات","أجهزة كهربائية","موضة و جمال","الأثاث منزلى و مكتبى","وظائف","حيوانات و طيور","خدمات","كتب و تعليم","هوايات و رياضة و مناسبات","مأكولات و مشروبات"];
+  var vip=[
+    {n:"بيجامه قطيفه",p:"500.00",old:"550.00",off:"خصم 9%",img:"fncnxhav5jliiigur0iq.jpg",city:"الغردقة",c:40,l:4,d:"١٥‏/١٢‏/٢٠٢٦"},
+    {n:"بيجامه قطيفه 3 قطع",p:"650.00",img:"nyuht5no37xdda3r4v7d.jpg",city:"الغردقة",c:40,l:4,d:"١٥‏/١٢‏/٢٠٢٦"},
+    {n:"ميلتون",p:"570.00",img:"mssj5n15def0no2et7yo.jpg",city:"البحر الأحمر",c:20,l:2,d:"١٥‏/١٢‏/٢٠٢٦"},
+    {n:"بيجامه هايدى وشين مستورد",p:"650.00",img:"rc6onv2mxwxmbmzv4dzn.jpg",city:"الغردقة",c:10,l:1,d:"١٤‏/١٢‏/٢٠٢٦"},
+    {n:"جاكت تريكو بادى و بنطلون هايدى وشين",p:"830.00",img:"zmiuwsfxbkgq81sgql1f.jpg",city:"الغردقة",c:10,l:1,d:"١٤‏/١٢‏/٢٠٢٦"},
+    {n:"بولار بناتى بطانيه تحفه",p:"220.00",img:"cxnw0malvjw4desn6mj3.jpg",city:"البحر الأحمر",c:20,l:2,d:"٢٤‏/١١‏/٢٠٢٦"},
+    {n:"بيجامه ميلتون مبطن ولادى",p:"550.00",img:"gt4gmnumo1etpjmvujbv.jpg",city:"البحر الأحمر",c:20,l:2,d:"٢٤‏/١١‏/٢٠٢٦"},
+    {n:"بوش ثلاجة 581 لتر نو فروست",p:"51,700.00",img:"ljhxiouwlwerwg1wndhb.jpg",city:"القاهرة",c:30,l:3,d:"٢٣‏/١١‏/٢٠٢٦",store:"بيت الأجهزة"}
+  ];
+  var stores=[{n:"بيت الأجهزة",c:"القاهرة",p:3,r:"5.0"},{n:"مروة ادهم محمود",c:"البحر الأحمر",p:5,r:"0.0"},{n:"Selen",c:"القاهرة",p:37,r:"2.0"},{n:"المتجر",c:"البحر الأحمر",p:11,r:"5.0"},{n:"Mero Store",c:"الغردقة",p:3,r:"5.0"}];
+  var reels=[{t:"للايجار اليومي داخل فيلا منفصله",d:"١ يوليو",v:1},{t:"تجريبى",d:"٨ نوفمبر",v:4},{t:"تجريبى",d:"٨ نوفمبر",v:4},{t:"تجريبي",d:"٦ نوفمبر",v:0},{t:"اعلان",d:"٦ نوفمبر",v:5}];
+  document.getElementById('catList').innerHTML=cats.map(function(c,i){
+    return '<a class="cat" href="#ads"><span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="t">'+c+'</span><span class="c">'+(i+1)+'</span></a>';
+  }).join('');
+  document.getElementById('vipCards').innerHTML=vip.map(function(a){
+    return '<article class="card"><div class="thumb"><img src="'+IMG+a.img+'" alt="'+a.n+'" loading="lazy" width="600" height="450">'
+      +'<div class="tags"><span class="tag gold">موثق</span>'+(a.off?'<span class="tag">'+a.off+'</span>':'')+'</div></div>'
+      +'<div class="body"><div class="where"><span>'+(a.store||'المتجر')+'</span><span>'+a.d+'</span></div>'
+      +'<h3>'+a.n+'</h3><div class="price"><b>'+a.p+' EGP</b>'+(a.old?'<s>'+a.old+'</s>':'')+'</div>'
+      +'<div class="meta"><span>♥ '+a.l+'</span><span>'+a.c+' تعليق</span><span>'+a.city+'</span></div></div></article>';
+  }).join('');
+  document.getElementById('storeList').innerHTML=stores.map(function(s){
+    return '<div class="store"><span class="rate">'+s.r+' ★</span><b>'+s.n+'</b><span class="m">'+s.c+' · '+s.p+' منتج</span></div>';
+  }).join('');
+  document.getElementById('reelList').innerHTML=reels.map(function(r){
+    return '<div class="reel"><span class="play">▶</span><span class="d">'+r.d+' · '+r.v+'</span><b>'+r.t+'</b></div>';
+  }).join('');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.08});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  } else {document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+</script>
+<script>
+(function(){
+  var stage=document.getElementById('stage'), cv=document.getElementById('cloth');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+  function heroTexture(w,h){
+    var c=document.createElement('canvas'); c.width=w; c.height=h;
+    var x=c.getContext('2d'); x.direction='rtl';
+    var g=x.createLinearGradient(0,0,w,h);
+    g.addColorStop(0,'#FEFAF4'); g.addColorStop(.42,'#F7EEE1'); g.addColorStop(.74,'#EDDFCC'); g.addColorStop(1,'#E2D0B9');
+    x.fillStyle=g; x.fillRect(0,0,w,h);
+    for(var i=0;i<9;i++){
+      var fx=w*(0.04+i*0.115+((i%3)*0.012)), fw=w*(0.05+((i%4)*0.016));
+      var fg=x.createLinearGradient(fx-fw,0,fx+fw,0);
+      fg.addColorStop(0,'rgba(255,255,255,0)'); fg.addColorStop(.48,'rgba(255,255,255,.42)'); fg.addColorStop(.62,'rgba(214,190,162,.22)'); fg.addColorStop(1,'rgba(255,255,255,0)');
+      x.fillStyle=fg; x.fillRect(fx-fw,0,fw*2,h);
+    }
+    x.save(); x.globalAlpha=.15; x.strokeStyle='#7A5C41'; x.lineWidth=1.5;
+    for(var k=-h;k<w;k+=6){x.beginPath();x.moveTo(k,0);x.lineTo(k+h,h);x.stroke();}
+    x.restore();
+    var pad=w*0.05;
+    x.textAlign='right'; x.fillStyle='#2A2018'; x.font='700 '+Math.round(w*0.026)+'px Amiri, serif';
+    x.fillText('TRIDOMX', w-pad, h*0.105);
+    x.textAlign='left'; x.fillStyle='rgba(60,42,28,.7)'; x.font='700 '+Math.round(w*0.0145)+'px Almarai, sans-serif';
+    x.fillText('الإعلانات   المتاجر   ريلز   الأقسام   الباقات', pad, h*0.105);
+    x.textAlign='center';
+    x.fillStyle='#9A7551'; x.font='700 '+Math.round(w*0.0155)+'px Almarai, sans-serif';
+    x.fillText('أول موقع موثق في مصر', w/2, h*0.255);
+    var hs=Math.min(h*0.215, w*0.17);
+    x.font='700 '+Math.round(hs)+'px Amiri, serif';
+    var tw=x.measureText('سوق الثقة').width, maxW=w*0.54;
+    if(tw>maxW){hs=Math.round(hs*maxW/tw);x.font='700 '+hs+'px Amiri, serif';}
+    x.fillStyle='#221A12';
+    x.fillText('سوق الثقة', w/2, h*0.475);
+    x.fillStyle='rgba(48,35,24,.88)'; x.font='400 '+Math.round(w*0.0185)+'px Almarai, sans-serif';
+    x.fillText('وثّق حسابك • افتح متجرك • اجذب عملاءك وشاركهم منتجاتك', w/2, h*0.605);
+    x.fillText('سوق آمن وواضح للإعلانات والمتاجر والريلز داخل مصر', w/2, h*0.655);
+    var labels=['حسابات موثقة','متاجر منظمة','تواصل آمن'];
+    x.font='700 '+Math.round(w*0.014)+'px Almarai, sans-serif';
+    var cw=w*0.118, gap=w*0.011, total=labels.length*cw+(labels.length-1)*gap, sx=w/2-total/2;
+    labels.forEach(function(t,i){
+      var bx=sx+i*(cw+gap), by=h*0.72, bh=h*0.062;
+      roundRect(x,bx,by,cw,bh,bh/2);
+      x.fillStyle='rgba(255,253,248,.72)'; x.fill();
+      x.strokeStyle='rgba(150,120,90,.35)'; x.lineWidth=1; x.stroke();
+      x.fillStyle='#4A3626'; x.textAlign='center'; x.fillText(t,bx+cw/2,by+bh*0.66);
+    });
+    return c;
+  }
+  var gl=null;
+  try{ gl=cv.getContext('webgl',{antialias:true,alpha:false}); }catch(e){ gl=null; }
+  var texCanvas=null, texW=0, texH=0;
+  function paint2D(){
+    var w=cv.clientWidth||stage.clientWidth, h=cv.clientHeight||stage.clientHeight;
+    cv.width=w; cv.height=h;
+    var c2=cv.getContext('2d'); if(!c2) return;
+    c2.drawImage(heroTexture(w,h),0,0);
+  }
+  if(!gl){ paint2D(); window.addEventListener('resize',function(){clearTimeout(window.__rz);window.__rz=setTimeout(paint2D,200);}); return; }
+  var VS='attribute vec3 aPos;attribute vec3 aNrm;attribute vec2 aUv;varying vec2 vUv;varying vec3 vN;void main(){vUv=aUv;vN=aNrm;gl_Position=vec4(aPos,1.0);}';
+  var FS='precision mediump float;uniform sampler2D uTex;varying vec2 vUv;varying vec3 vN;void main(){vec4 c=texture2D(uTex,vUv);vec3 n=normalize(vN);vec3 L=normalize(vec3(-0.4,0.55,0.7));float d=max(dot(n,L),0.0);vec3 H=normalize(L+vec3(0.0,0.0,1.0));float s=pow(max(dot(n,H),0.0),18.0);float sh=pow(max(dot(n,normalize(vec3(0.55,-0.35,0.55))),0.0),7.0);vec3 col=c.rgb*(0.88+0.26*d)+vec3(1.0,0.97,0.93)*s*0.34+vec3(1.0,0.96,0.9)*sh*0.09;gl_FragColor=vec4(col,1.0);}';
+  function sh(t,src){var s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+  var prog=gl.createProgram();
+  gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog);
+  var aPos=gl.getAttribLocation(prog,'aPos'),aNrm=gl.getAttribLocation(prog,'aNrm'),aUv=gl.getAttribLocation(prog,'aUv');
+  var uTex=gl.getUniformLocation(prog,'uTex');
+  var posBuf=gl.createBuffer(),nrmBuf=gl.createBuffer(),uvBuf=gl.createBuffer(),idxBuf=gl.createBuffer(),tex=gl.createTexture();
+  var COLS=40,ROWS=26,N=0,pos,prev,home,rest,C,idx,uvArr,pinned;
+  var ptr={x:0,y:0,r:0.28,p:0.0035,active:false};
+  function alloc(){
+    N=(COLS+1)*(ROWS+1);
+    pinned=new Uint8Array(N);
+    pos=new Float32Array(N*3);prev=new Float32Array(N*3);home=new Float32Array(N*3);uvArr=new Float32Array(N*2);
+    for(var j=0;j<=ROWS;j++)for(var i=0;i<=COLS;i++){
+      var id=j*(COLS+1)+i,x=-1+2*i/COLS,y=1-2*j/ROWS;
+      home[id*3]=pos[id*3]=prev[id*3]=x; home[id*3+1]=pos[id*3+1]=prev[id*3+1]=y;
+      if(j===0||j===ROWS||i===0||i===COLS)pinned[id]=1;
+      uvArr[id*2]=i/COLS; uvArr[id*2+1]=1-j/ROWS;
+    }
+    C=[];rest=[];
+    function link(a,b){C.push(a,b);var dx=home[a*3]-home[b*3],dy=home[a*3+1]-home[b*3+1],dz=home[a*3+2]-home[b*3+2];rest.push(Math.sqrt(dx*dx+dy*dy+dz*dz));}
+    for(j=0;j<=ROWS;j++)for(i=0;i<=COLS;i++){
+      var id=j*(COLS+1)+i;
+      if(i<COLS)link(id,id+1);
+      if(j<ROWS)link(id,id+COLS+1);
+      if(i<COLS&&j<ROWS){link(id,id+COLS+2);link(id+1,id+COLS+1);}
+    }
+    idx=new Uint16Array(COLS*ROWS*6);
+    var p=0;
+    for(j=0;j<ROWS;j++)for(i=0;i<COLS;i++){
+      var a=j*(COLS+1)+i,b=a+1,c=a+COLS+1,d=c+1;
+      idx[p++]=a;idx[p++]=c;idx[p++]=b;idx[p++]=b;idx[p++]=c;idx[p++]=d;
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER,uvBuf);gl.bufferData(gl.ARRAY_BUFFER,uvArr,gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,idxBuf);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
+  }
+  function texSetup(){
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,texCanvas);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  }
+  var texCanvas=null,t0=0;
+  function build(){
+    var w=stage.clientWidth||1,h=stage.clientHeight||1;
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+    texCanvas=heroTexture(cv.width,cv.height);
+    COLS=w<700?26:40;ROWS=w<700?18:26;
+    alloc();texSetup();
+  }
+  function step(dt){
+    t0+=dt;
+    var k=0.022,damp=0.945,i3,n,vx,vy,vz;
+    for(n=0;n<N;n++){
+      if(pinned[n])continue;
+      i3=n*3;
+      vx=pos[i3]-prev[i3];vy=pos[i3+1]-prev[i3+1];vz=pos[i3+2]-prev[i3+2];
+      prev[i3]=pos[i3];prev[i3+1]=pos[i3+1];prev[i3+2]=pos[i3+2];
+      pos[i3]+=vx*damp+(home[i3]-pos[i3])*k+Math.sin(t0*1.1+home[i3+1]*2.6)*0.0004;
+      pos[i3+1]+=vy*damp+(home[i3+1]-pos[i3+1])*k+Math.cos(t0*0.9+n*0.19)*0.0002;
+      pos[i3+2]+=vz*damp+(home[i3+2]-pos[i3+2])*k+Math.sin(t0*0.9+home[i3]*2.4)*0.0026+Math.sin(t0*1.7+home[i3+1]*3.4)*0.0011;
+    }
+    if(ptr.active){
+      var r2=ptr.r*ptr.r;
+      for(n=0;n<N;n++){
+        if(pinned[n])continue;
+        var dx=pos[n*3]-ptr.x,dy=pos[n*3+1]-ptr.y,d2=dx*dx+dy*dy;
+        if(d2<r2){var f=(1-Math.sqrt(d2)/ptr.r)*ptr.p;pos[n*3+2]+=f*4;pos[n*3]+=dx*f;pos[n*3+1]+=dy*f;}
+      }
+    }
+    for(var it=0;it<3;it++){
+      for(var c=0;c<C.length;c+=2){
+        var a=C[c]*3,b=C[c+1]*3;
+        var ax=pos[b]-pos[a],ay=pos[b+1]-pos[a+1],az=pos[b+2]-pos[a+2];
+        var d=Math.sqrt(ax*ax+ay*ay+az*az)||1e-6;
+        var diff=(d-rest[c>>1])/d*0.62;
+        var ox=ax*diff,oy=ay*diff,oz=az*diff;
+        if(!pinned[C[c]]){pos[a]+=ox;pos[a+1]+=oy;pos[a+2]+=oz;}
+        if(!pinned[C[c+1]]){pos[b]-=ox;pos[b+1]-=oy;pos[b+2]-=oz;}
+      }
+    }
+  }
+  function normals(){
+    var nrm=new Float32Array(N*3);
+    for(var j=0;j<=ROWS;j++)for(var i=0;i<=COLS;i++){
+      var id=j*(COLS+1)+i;
+      var l=i>0?id-1:id,r=i<COLS?id+1:id,u=j>0?id-COLS-1:id,d=j<ROWS?id+COLS+1:id;
+      var ax=pos[r*3]-pos[l*3],ay=pos[r*3+1]-pos[l*3+1],az=pos[r*3+2]-pos[l*3+2];
+      var bx=pos[d*3]-pos[u*3],by=pos[d*3+1]-pos[u*3+1],bz=pos[d*3+2]-pos[u*3+2];
+      var nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;
+      var len=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;
+      nrm[id*3]=-nx/len;nrm[id*3+1]=-ny/len;nrm[id*3+2]=-nz/len;
+    }
+    return nrm;
+  }
+  function draw(){
+    var nrm=normals();
+    gl.viewport(0,0,cv.width,cv.height);
+    gl.bindBuffer(gl.ARRAY_BUFFER,posBuf);gl.bufferData(gl.ARRAY_BUFFER,pos,gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(aPos);gl.vertexAttribPointer(aPos,3,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,nrmBuf);gl.bufferData(gl.ARRAY_BUFFER,nrm,gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(aNrm);gl.vertexAttribPointer(aNrm,3,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,uvBuf);
+    gl.enableVertexAttribArray(aUv);gl.vertexAttribPointer(aUv,2,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,idxBuf);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(uTex,0);
+    gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_SHORT,0);
+  }
+  function start(){
+    build();
+    if(reduce){step(0.016);step(0.016);draw();return;}
+    var last=0;
+    (function loop(ts){
+      if(ts){step(Math.min((ts-last)/1000,0.033)||0.016);last=ts;}
+      draw();
+      requestAnimationFrame(loop);
+    })(0);
+    stage.addEventListener('pointermove',function(e){
+      var r=stage.getBoundingClientRect();
+      ptr.x=((e.clientX-r.left)/r.width)*2-1;
+      ptr.y=1-((e.clientY-r.top)/r.height)*2;
+      ptr.active=true;
+    });
+    stage.addEventListener('pointerleave',function(){ptr.active=false;});
+  }
+  var started=false;
+  function boot(){ if(started)return; started=true; start(); }
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(boot);setTimeout(boot,2500);} else boot();
+  var rzT;
+  window.addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(function(){if(started)build();},250);});
+})();
+</script>
+</body>
+</html>

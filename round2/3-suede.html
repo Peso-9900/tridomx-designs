@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIDOMX — شامواه</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;900&family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:#B99A76;color:#2A1E16;
+  font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(120% 70% at 50% -12%,#D3B591 0%,#BE9F7A 42%,#A8875F 100%)}
+body::before{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.34;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(circle at 50% 40%,rgba(255,255,255,0) 35%,rgba(74,52,34,.35) 100%)}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-family:'Alexandria',sans-serif;line-height:1.15}
+p{margin:0}ul{margin:0;padding:0;list-style:none}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:clamp(15px,4vw,34px);position:relative;z-index:2}
+.deboss{color:#5B422F;text-shadow:0 1px 0 rgba(255,246,232,.55),0 -1px 1px rgba(60,40,24,.35)}
+.foil{background-image:linear-gradient(135deg,#7A5730 0%,#D9B478 20%,#A87B3C 40%,#F6E4BA 54%,#8E6733 72%,#D3AC6E 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;display:inline-block}
+.topbar{position:sticky;top:0;z-index:7;background:linear-gradient(180deg,rgba(58,42,29,.96),rgba(46,33,23,.96));
+  box-shadow:0 2px 0 rgba(255,246,232,.14) inset,0 8px 22px -14px rgba(0,0,0,.7)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;padding-block:11px;flex-wrap:wrap}
+.brand{font-family:'Alexandria',sans-serif;font-weight:900;font-size:20px;letter-spacing:.02em;color:#F2E6D2;display:flex;align-items:center;gap:9px}
+.brand i{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-family:'IBM Plex Sans Arabic',sans-serif;
+  font-weight:700;font-size:12px;color:#3A2A1D;background:linear-gradient(150deg,#EBD5AE,#C79A5B);
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -1px 1px rgba(0,0,0,.35) inset}
+.nav{display:flex;gap:clamp(10px,2vw,20px);margin-inline-start:auto;font-size:13px;color:#D8C3A6;flex-wrap:wrap}
+.nav a{padding-block:3px;border-bottom:1px solid transparent;transition:.25s}
+.nav a:hover{color:#FFF2DC;border-color:#C79A5B}
+.cta{font-size:12.5px;font-weight:700;color:#3A2A1D;padding:8px 16px;border-radius:7px;
+  background:linear-gradient(160deg,#F0DBB4,#C79A5B);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 0 #8A6A42,0 8px 16px -10px rgba(0,0,0,.7)}
+.hero{padding-block:clamp(30px,6vw,66px) clamp(24px,4vw,42px);text-align:center}
+.badge{display:inline-block;font-size:12px;letter-spacing:.05em;color:#4A3626;background:rgba(255,246,232,.32);
+  border:1px dashed rgba(74,52,34,.5);padding:5px 15px;border-radius:20px;margin-bottom:clamp(14px,2.4vw,22px)}
+.hero h1{font-size:clamp(46px,11vw,120px);font-weight:900;letter-spacing:-.02em;line-height:1}
+.hero .sub{max-width:640px;margin:clamp(12px,2vw,18px) auto 0;font-size:clamp(13.5px,1.8vw,16px);color:#4A3626;font-weight:300}
+.search{display:flex;gap:9px;max-width:660px;margin:clamp(18px,3vw,26px) auto 0;flex-wrap:wrap;justify-content:center}
+.search select,.search input,.search button{font-family:inherit;font-size:13.5px;border-radius:8px;padding:12px 15px;outline:none;
+  border:1px solid rgba(74,52,34,.45);background:linear-gradient(180deg,rgba(255,246,232,.55),rgba(240,222,196,.5));color:#2E2118;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 3px rgba(60,40,24,.18) inset}
+.search input{flex:1 1 190px;min-width:0}
+.search select{flex:0 1 140px}
+.search button{font-weight:700;color:#FBF0DC;cursor:pointer;border-color:#8A6A42;
+  background:linear-gradient(160deg,#4A3626,#2E2118);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 3px 0 #1D1410}
+.chips{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:clamp(14px,2.2vw,22px);font-size:12px}
+.chips li{padding:4px 13px;border-radius:20px;color:#3E2C1F;background:rgba(255,246,232,.3);border:1px solid rgba(74,52,34,.32)}
+.chips b{font-weight:700}
+.sec{padding-block:clamp(24px,4vw,46px)}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:clamp(14px,2.2vw,22px);flex-wrap:wrap}
+.sec-head .num{font-family:'Alexandria',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;color:#7A5A3C}
+.sec-head h2{font-size:clamp(24px,3.6vw,36px);font-weight:900;color:#4A3626;text-shadow:0 1px 0 rgba(255,246,232,.5),0 -1px 1px rgba(60,40,24,.28)}
+.sec-head .hint{margin-inline-start:auto;font-size:12px;color:#5B422F;border-bottom:1px dashed rgba(74,52,34,.5);padding-bottom:2px}
+.stitch{flex:1;min-width:40px;height:0;border-top:1.5px dashed rgba(74,52,34,.42)}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.3vw,13px)}
+.cat{position:relative;display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:10px;
+  background:linear-gradient(160deg,#D6BC98,#C1A17B);border:1px solid rgba(255,246,232,.35);
+  box-shadow:0 1px 0 rgba(255,248,236,.75) inset,0 -2px 3px rgba(60,40,24,.22) inset,0 10px 20px -16px rgba(0,0,0,.7);
+  transition:transform .25s,box-shadow .25s}
+.cat:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,248,236,.8) inset,0 -1px 2px rgba(60,40,24,.18) inset,0 16px 26px -16px rgba(0,0,0,.75)}
+.cat .n{font-family:'Alexandria',sans-serif;font-size:12px;font-weight:700;color:#8A6A48}
+.cat .t{font-size:12.8px;font-weight:600;color:#3A2A1E}
+.cat .c{margin-inline-start:auto;font-size:10.5px;color:#6B503A;background:rgba(255,246,232,.42);padding:1px 7px;border-radius:20px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,20px)}
+.card{position:relative;border-radius:14px;padding:11px;background:linear-gradient(165deg,#D7BD99,#BE9D77);
+  box-shadow:0 1px 0 rgba(255,248,236,.8) inset,0 -2px 4px rgba(60,40,24,.24) inset,0 20px 34px -24px rgba(0,0,0,.75);
+  transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,248,236,.85) inset,0 -1px 3px rgba(60,40,24,.2) inset,0 26px 40px -24px rgba(0,0,0,.8)}
+.card .thumb{position:relative;border-radius:9px;overflow:hidden;aspect-ratio:4/3;background:#B08F68;
+  box-shadow:0 2px 6px rgba(60,40,24,.45) inset,0 1px 0 rgba(255,248,236,.5)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.94) contrast(1.02) brightness(.98);transition:transform .6s}
+.card:hover .thumb img{transform:scale(1.04)}
+.tags{position:absolute;top:8px;inset-inline-start:8px;display:flex;gap:6px;z-index:2}
+.tag{font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;color:#3A2A1E;background:rgba(255,246,232,.9);
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 1px 2px rgba(0,0,0,.3)}
+.tag.gold{background:linear-gradient(150deg,#F2DDB4,#C79A5B);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(0,0,0,.35)}
+.card .body{padding:11px 5px 3px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .where{display:flex;justify-content:space-between;font-size:10.5px;color:#6B503A}
+.card h3{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;font-size:13.5px;line-height:1.5;color:#33241A}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.price b{font-family:'Alexandria',sans-serif;font-size:15px;font-weight:700}
+.price s{font-size:11px;color:#7A5A3C}
+.meta{display:flex;gap:11px;font-size:10.5px;color:#6B503A}
+.stores{display:grid;gap:9px}
+.store{display:flex;align-items:center;gap:14px;padding:14px 17px;border-radius:11px;position:relative;
+  background:linear-gradient(160deg,#D8BF9B,#C2A37D);box-shadow:0 1px 0 rgba(255,248,236,.8) inset,0 -2px 3px rgba(60,40,24,.2) inset,0 12px 22px -18px rgba(0,0,0,.7)}
+.store::before{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(74,52,34,.34);border-radius:7px;pointer-events:none}
+.store .rate{font-family:'Alexandria',sans-serif;font-size:11.5px;font-weight:700;color:#7A5A3C;min-width:44px}
+.store b{font-size:13.5px;font-weight:700;color:#33241A}
+.store .m{margin-inline-start:auto;font-size:11px;color:#6B503A}
+.reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.reel{position:relative;aspect-ratio:9/16;border-radius:11px;overflow:hidden;display:flex;align-items:flex-end;padding:11px;
+  background:linear-gradient(200deg,#5B422F,#33241A);box-shadow:0 1px 0 rgba(255,248,236,.25) inset,0 -2px 6px rgba(0,0,0,.4) inset,0 16px 26px -20px rgba(0,0,0,.8)}
+.reel b{position:relative;z-index:2;font-size:11.5px;font-weight:600;line-height:1.5;color:#F4E7D3}
+.reel .d{position:absolute;top:9px;inset-inline-start:10px;font-size:9.5px;color:#C9AF8D}
+.reel .play{position:absolute;top:8px;inset-inline-end:8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  font-size:10px;color:#33241A;background:linear-gradient(150deg,#F2DDB4,#C79A5B)}
+.offer{position:relative;border-radius:16px;padding:clamp(22px,4vw,42px);color:#F4E7D3;
+  background:linear-gradient(150deg,#4A3626,#2E2118 60%,#241A12);
+  box-shadow:0 1px 0 rgba(255,246,232,.18) inset,0 -3px 8px rgba(0,0,0,.5) inset,0 26px 44px -30px rgba(0,0,0,.9)}
+.offer::before{content:"";position:absolute;inset:9px;border:1.5px dashed rgba(242,221,180,.35);border-radius:11px;pointer-events:none}
+.offer h2{font-size:clamp(26px,4.2vw,44px);font-weight:900;position:relative}
+.offer p{position:relative;margin-top:10px;max-width:620px;font-size:13.5px;font-weight:300;color:#DCC7AA}
+.packs{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pack{border:1px solid rgba(242,221,180,.32);border-radius:8px;padding:7px 14px;font-size:12px;background:rgba(255,246,232,.06);color:#EBD9BE}
+.pack b{display:block;font-size:9px;letter-spacing:.2em;color:#C79A5B;font-weight:700}
+.btn{position:relative;display:inline-block;margin-top:20px;padding:12px 26px;border-radius:9px;font-weight:700;font-size:13px;color:#3A2A1D;
+  background:linear-gradient(160deg,#F0DBB4,#C79A5B);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 3px 0 #8A6A42;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+footer{margin-top:clamp(26px,4vw,54px);padding-block:clamp(24px,4vw,42px);color:#E2CFB2;
+  background:linear-gradient(180deg,rgba(46,33,23,.94),rgba(36,26,18,.97));box-shadow:0 -1px 0 rgba(255,246,232,.12) inset}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:22px;position:relative;z-index:2}
+.fgrid h4{font-family:'Alexandria',sans-serif;font-size:15px;margin:0 0 8px;color:#F2E6D2}
+.fgrid li{font-size:12px;color:#BFA88A;padding-block:3px}
+.foot-note{margin-top:22px;padding-top:13px;border-top:1px dashed rgba(242,221,180,.28);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;color:#BFA88A}
+.giant{font-family:'Alexandria',sans-serif;font-weight:900;font-size:clamp(40px,11vw,120px);line-height:.9;text-align:center;margin-top:20px;color:#5B422F;opacity:.55}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.reels{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:1fr}.nav{display:none}.sec-head .hint{margin-inline-start:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><i>T</i>TRIDOMX</a>
+    <nav class="nav"><a href="#ads">الإعلانات</a><a href="#stores">المتاجر</a><a href="#reels">ريلز</a><a href="#cats">الأقسام</a><a href="#offer">الباقات</a></nav>
+    <a class="cta" href="#offer">تسجيل الدخول</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero wrap">
+    <span class="badge">أول موقع موثق في مصر</span>
+    <h1 class="deboss">سوق <span class="foil">الثقة</span></h1>
+    <p class="sub">وثّق حسابك • افتح متجرك • اجذب عملاءك وشاركهم منتجاتك. سوق آمن وواضح للإعلانات والمتاجر والريلز والدعم داخل مصر.</p>
+    <form class="search" onsubmit="return false">
+      <select aria-label="المحافظة"><option>كل المدن</option><option>القاهرة</option><option>البحر الأحمر</option><option>الغردقة</option></select>
+      <input type="search" placeholder="تدور على إيه؟" aria-label="بحث">
+      <button type="submit">بحث</button>
+    </form>
+    <ul class="chips"><li><b>حسابات موثقة</b></li><li><b>متاجر منظمة</b></li><li><b>تواصل آمن</b></li></ul>
+  </section>
+  <section class="sec wrap" id="cats">
+    <div class="sec-head"><span class="num">01</span><h2>الأقسام</h2><span class="stitch"></span><a class="hint" href="#ads">عرض الكل ←</a></div>
+    <div class="cats reveal" id="catList"></div>
+  </section>
+  <section class="sec wrap" id="ads">
+    <div class="sec-head"><span class="num">02</span><h2>إعلانات VIP</h2><span class="stitch"></span><a class="hint" href="#offer">اشترك في VIP ←</a></div>
+    <div class="cards reveal" id="vipCards"></div>
+  </section>
+  <section class="sec wrap" id="stores">
+    <div class="sec-head"><span class="num">03</span><h2>متاجر قريبة ومميزة</h2><span class="stitch"></span><a class="hint" href="#ads">عرض الكل ←</a></div>
+    <div class="stores reveal" id="storeList"></div>
+  </section>
+  <section class="sec wrap" id="reels">
+    <div class="sec-head"><span class="num">04</span><h2>فيديوهات ريلز مميزة</h2><span class="stitch"></span><a class="hint" href="#offer">عرض الكل ←</a></div>
+    <div class="reels reveal" id="reelList"></div>
+  </section>
+  <section class="sec wrap" id="offer">
+    <div class="offer reveal">
+      <h2 class="foil">عرض الإطلاق</h2>
+      <p>وثّق حسابك واحصل على المميزات مجاناً — عدد محدود. سجّل دخولك أو أنشئ حساباً مجانياً عشان تحفظ إعلاناتك، تراسل البائعين، وتظهر بثقة أكبر داخل TRIDOMX.</p>
+      <div class="packs">
+        <div class="pack"><b>PREMIUM</b>باقة بريميوم</div>
+        <div class="pack"><b>STORE</b>متجر احترافي</div>
+        <div class="pack"><b>FOLLOW</b>ميزة المتابعة</div>
+        <div class="pack"><b>FAV</b>حفظ الإعلانات</div>
+        <div class="pack"><b>CHAT</b>تواصل أسرع</div>
+      </div>
+      <a class="btn" href="#top">إنشاء حساب مجاني</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h4>TRIDOMX</h4><p style="font-size:12px;color:#BFA88A;max-width:320px">مستقبل التجارة الموثقة. سوق آمن وواضح للإعلانات، المتاجر، الريلز، والدعم داخل مصر.</p></div>
+      <div><h4>السوق</h4><ul><li>الإعلانات</li><li>المتاجر</li><li>الباقات</li><li>دليل البيع والشراء</li></ul></div>
+      <div><h4>الدعم</h4><ul><li>من نحن</li><li>كيف يعمل</li><li>اتصل بنا</li><li>الأمان</li></ul></div>
+    </div>
+    <div class="foot-note"><span>سوق الثقة — بيع وشراء بأمان</span><span>القاهرة · البحر الأحمر · الغردقة</span></div>
+    <div class="giant">TRIDOMX</div>
+  </div>
+</footer>
+<script>
+  var IMG="https://res.cloudinary.com/dfhixrtlq/image/upload/q_auto,f_auto,w_600/souq-images/";
+  var cats=["عقارات","المركبات","سياحة و سفر","خدمات طبية","الالكترونيات","أجهزة كهربائية","موضة و جمال","الأثاث منزلى و مكتبى","وظائف","حيوانات و طيور","خدمات","كتب و تعليم","هوايات و رياضة و مناسبات","مأكولات و مشروبات"];
+  var vip=[
+    {n:"بيجامه قطيفه",p:"500.00",old:"550.00",off:"خصم 9%",img:"fncnxhav5jliiigur0iq.jpg",city:"الغردقة",c:40,l:4,d:"١٥‏/١٢‏/٢٠٢٦"},
+    {n:"بيجامه قطيفه 3 قطع",p:"650.00",img:"nyuht5no37xdda3r4v7d.jpg",city:"الغردقة",c:40,l:4,d:"١٥‏/١٢‏/٢٠٢٦"},
+    {n:"ميلتون",p:"570.00",img:"mssj5n15def0no2et7yo.jpg",city:"البحر الأحمر",c:20,l:2,d:"١٥‏/١٢‏/٢٠٢٦"},
+    {n:"بيجامه هايدى وشين مستورد",p:"650.00",img:"rc6onv2mxwxmbmzv4dzn.jpg",city:"الغردقة",c:10,l:1,d:"١٤‏/١٢‏/٢٠٢٦"},
+    {n:"جاكت تريكو بادى و بنطلون هايدى وشين",p:"830.00",img:"zmiuwsfxbkgq81sgql1f.jpg",city:"الغردقة",c:10,l:1,d:"١٤‏/١٢‏/٢٠٢٦"},
+    {n:"بولار بناتى بطانيه تحفه",p:"220.00",img:"cxnw0malvjw4desn6mj3.jpg",city:"البحر الأحمر",c:20,l:2,d:"٢٤‏/١١‏/٢٠٢٦"},
+    {n:"بيجامه ميلتون مبطن ولادى",p:"550.00",img:"gt4gmnumo1etpjmvujbv.jpg",city:"البحر الأحمر",c:20,l:2,d:"٢٤‏/١١‏/٢٠٢٦"},
+    {n:"بوش ثلاجة 581 لتر نو فروست",p:"51,700.00",img:"ljhxiouwlwerwg1wndhb.jpg",city:"القاهرة",c:30,l:3,d:"٢٣‏/١١‏/٢٠٢٦",store:"بيت الأجهزة"}
+  ];
+  var stores=[{n:"بيت الأجهزة",c:"القاهرة",p:3,r:"5.0"},{n:"مروة ادهم محمود",c:"البحر الأحمر",p:5,r:"0.0"},{n:"Selen",c:"القاهرة",p:37,r:"2.0"},{n:"المتجر",c:"البحر الأحمر",p:11,r:"5.0"},{n:"Mero Store",c:"الغردقة",p:3,r:"5.0"}];
+  var reels=[{t:"للايجار اليومي داخل فيلا منفصله",d:"١ يوليو",v:1},{t:"تجريبى",d:"٨ نوفمبر",v:4},{t:"تجريبى",d:"٨ نوفمبر",v:4},{t:"تجريبي",d:"٦ نوفمبر",v:0},{t:"اعلان",d:"٦ نوفمبر",v:5}];
+  document.getElementById('catList').innerHTML=cats.map(function(c,i){
+    return '<a class="cat" href="#ads"><span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="t">'+c+'</span><span class="c">'+(i+1)+'</span></a>';
+  }).join('');
+  document.getElementById('vipCards').innerHTML=vip.map(function(a){
+    return '<article class="card"><div class="thumb"><img src="'+IMG+a.img+'" alt="'+a.n+'" loading="lazy" width="600" height="450">'
+      +'<div class="tags"><span class="tag gold">موثق</span>'+(a.off?'<span class="tag">'+a.off+'</span>':'')+'</div></div>'
+      +'<div class="body"><div class="where"><span>'+(a.store||'المتجر')+'</span><span>'+a.d+'</span></div>'
+      +'<h3>'+a.n+'</h3><div class="price"><b class="foil">'+a.p+' EGP</b>'+(a.old?'<s>'+a.old+'</s>':'')+'</div>'
+      +'<div class="meta"><span>♥ '+a.l+'</span><span>'+a.c+' تعليق</span><span>'+a.city+'</span></div></div></article>';
+  }).join('');
+  document.getElementById('storeList').innerHTML=stores.map(function(s){
+    return '<div class="store"><span class="rate">'+s.r+' ★</span><b>'+s.n+'</b><span class="m">'+s.c+' · '+s.p+' منتج</span></div>';
+  }).join('');
+  document.getElementById('reelList').innerHTML=reels.map(function(r){
+    return '<div class="reel"><span class="play">▶</span><span class="d">'+r.d+' · '+r.v+'</span><b>'+r.t+'</b></div>';
+  }).join('');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.08});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  } else {document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+</script>
+</body>
+</html>
