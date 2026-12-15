@@ -215,27 +215,18 @@ footer{margin-top:clamp(26px,4vw,54px);padding-block:clamp(24px,4vw,42px);border
     var pad=w*0.05;
     x.textAlign='center';
     x.fillStyle='#B6C4CB'; x.font='700 '+Math.round(w*0.015)+'px Almarai, sans-serif';
-    x.fillText('أول موقع موثق في مصر', w/2, h*0.255);
-    var hs=Math.min(h*0.215, w*0.17);
+    x.fillText('أول موقع موثق في مصر', w/2, h*0.17);
+    var hs=Math.min(h*0.185, w*0.16);
     x.font='800 '+Math.round(hs)+'px Almarai, sans-serif';
     var tw=x.measureText('سوق الثقة').width, maxW=w*0.56;
     if(tw>maxW){hs=Math.round(hs*maxW/tw);x.font='800 '+hs+'px Almarai, sans-serif';}
     x.fillStyle='#F2F7FA';
-    x.fillText('سوق الثقة', w/2, h*0.475);
+    x.fillText('سوق الثقة', w/2, h*0.465);
     x.fillStyle='#DCE6EB'; x.font='400 '+Math.round(w*0.018)+'px Almarai, sans-serif';
     x.fillText('وثّق حسابك • افتح متجرك • اجذب عملاءك وشاركهم منتجاتك', w/2, h*0.60);
     x.fillText('سوق آمن وواضح للإعلانات والمتاجر والريلز داخل مصر', w/2, h*0.648);
-    var labels=['حسابات موثقة','متاجر منظمة','تواصل آمن'];
-    x.font='700 '+Math.round(w*0.0135)+'px Almarai, sans-serif';
-    var cw=w*0.118, gap=w*0.011, total=labels.length*cw+(labels.length-1)*gap, sx=w/2-total/2;
-    labels.forEach(function(t,i){
-      var bx=sx+i*(cw+gap), by=h*0.71, bh=h*0.06;
-      x.beginPath();
-      var r=bh/2;
-      x.moveTo(bx+r,by);x.arcTo(bx+cw,by,bx+cw,by+bh,r);x.arcTo(bx+cw,by+bh,bx,by+bh,r);x.arcTo(bx,by+bh,bx,by,r);x.arcTo(bx,by,bx+cw,by,r);x.closePath();
-      x.fillStyle='#8FA0A8'; x.fill();
-      x.fillStyle='#EDF3F6'; x.textAlign='center'; x.fillText(t,bx+cw/2,by+bh*0.66);
-    });
+    x.fillStyle='#DDE7EC'; x.font='700 '+Math.round(w*0.0145)+'px Almarai, sans-serif';
+    x.fillText('حسابات موثقة   ·   متاجر منظمة   ·   تواصل آمن', w/2, h*0.72);
     return c;
   }
   var FS=[

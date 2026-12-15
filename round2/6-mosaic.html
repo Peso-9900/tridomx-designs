@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIDOMX — زليج</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;600;700&family=Noto+Kufi+Arabic:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:#161210;color:#F1E8D6;
+  font-family:'Noto Kufi Arabic',system-ui,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased}
+#mosaic{position:absolute;top:0;inset-inline:0;width:100%;height:100%;z-index:0;display:block}
+#sheen{position:fixed;inset:0;z-index:3;pointer-events:none;mix-blend-mode:soft-light;opacity:0;transition:opacity .4s;
+  background:radial-gradient(220px 220px at var(--mx,50%) var(--my,30%),rgba(255,246,220,.85),rgba(255,246,220,0) 70%)}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-family:'Reem Kufi',sans-serif;line-height:1.15}
+p{margin:0}ul{margin:0;padding:0;list-style:none}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:clamp(15px,4vw,34px);position:relative;z-index:2}
+.topbar{position:sticky;top:0;z-index:7;background:linear-gradient(180deg,rgba(22,18,16,.94),rgba(22,18,16,.86));backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(201,162,39,.25)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;padding-block:11px;flex-wrap:wrap}
+.brand{font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:19px;letter-spacing:.04em;color:#F6EEDC;display:flex;align-items:center;gap:9px}
+.brand i{width:24px;height:24px;border-radius:3px;display:grid;place-items:center;font-style:normal;font-family:'Noto Kufi Arabic',sans-serif;
+  font-size:11px;font-weight:700;color:#161210;background:linear-gradient(140deg,#E8D19A,#C9A227 60%,#8FB3B0)}
+.nav{display:flex;gap:clamp(10px,2vw,20px);margin-inline-start:auto;font-size:12px;color:#C9BFA8;flex-wrap:wrap}
+.nav a{padding-block:3px;border-bottom:1px solid transparent;transition:.25s}
+.nav a:hover{color:#F6EEDC;border-color:#C9A227}
+.cta{font-size:11.5px;font-weight:700;color:#161210;padding:7px 15px;border-radius:3px;background:linear-gradient(140deg,#EFD9A6,#C9A227)}
+.hero{position:relative;min-height:min(92vh,760px);display:flex;flex-direction:column;justify-content:flex-end;
+  padding-block:clamp(30px,6vw,60px) clamp(26px,4vw,46px)}
+.hero .badge{display:inline-block;font-size:11.5px;color:#E8D19A;border:1px solid rgba(201,162,39,.5);padding:5px 14px;border-radius:2px;margin-bottom:14px;align-self:flex-start}
+.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero .sub{max-width:560px;font-size:clamp(13.5px,1.9vw,16px);color:#EDE4D2;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.search{display:flex;gap:8px;max-width:600px;margin-top:18px;flex-wrap:wrap}
+.search select,.search input,.search button{font-family:inherit;font-size:12.5px;border-radius:3px;padding:11px 13px;outline:none;
+  border:1px solid rgba(201,162,39,.4);background:rgba(22,18,16,.82);color:#F1E8D6}
+.search input{flex:1 1 170px;min-width:0}
+.search select{flex:0 1 130px}
+.search button{background:linear-gradient(140deg,#EFD9A6,#C9A227);color:#161210;font-weight:700;border-color:#C9A227;cursor:pointer;padding-inline:20px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;font-size:11.5px}
+.chips li{padding:4px 12px;border:1px solid rgba(201,162,39,.35);border-radius:2px;background:rgba(22,18,16,.7);color:#E8DCC4}
+.panel{position:relative;border-radius:4px;padding:clamp(16px,2.6vw,26px);background:linear-gradient(180deg,rgba(20,16,13,.93),rgba(16,12,10,.96));
+  border:1px solid rgba(201,162,39,.22);box-shadow:0 24px 50px -34px #000,0 1px 0 rgba(255,240,210,.07) inset}
+.panel::before{content:"";position:absolute;inset:5px;border:6px solid transparent;pointer-events:none;
+  border-image:repeating-linear-gradient(90deg,#C9A227 0 8px,#1F4E79 8px 16px,#2E8B8B 16px 24px,#A44A32 24px 32px) 6;opacity:.5}
+.sec{padding-block:clamp(20px,3.4vw,38px)}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:clamp(12px,2vw,20px);flex-wrap:wrap}
+.sec-head .num{font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:12px;letter-spacing:.16em;color:#C9A227}
+.sec-head h2{font-size:clamp(22px,3.4vw,34px);color:#F6EEDC}
+.sec-head .line{flex:1;min-width:30px;height:1px;background:repeating-linear-gradient(90deg,rgba(201,162,39,.55) 0 6px,transparent 6px 12px)}
+.sec-head .hint{font-size:11px;color:#E8D19A;border-bottom:1px solid rgba(201,162,39,.5)}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1vw,9px)}
+.cat{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:2px;background:rgba(40,32,26,.85);
+  border:1px solid rgba(201,162,39,.2);transition:transform .25s,border-color .25s}
+.cat:hover{transform:translateY(-2px);border-color:rgba(201,162,39,.5)}
+.cat .n{font-family:'Reem Kufi',sans-serif;font-size:10.5px;color:#C9A227}
+.cat .t{font-size:12px;font-weight:400;color:#EFE6D3}
+.cat .c{margin-inline-start:auto;font-size:10px;color:#9C917D}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,16px)}
+.card{position:relative;border-radius:3px;overflow:hidden;background:rgba(28,22,18,.94);border:1px solid rgba(201,162,39,.2);
+  transition:transform .3s,border-color .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);border-color:rgba(201,162,39,.45)}
+.card .thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:#241C16}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.02) contrast(1.04);transition:transform .6s}
+.card:hover .thumb img{transform:scale(1.04)}
+.tags{position:absolute;top:7px;inset-inline-start:7px;display:flex;gap:5px;z-index:2}
+.tag{font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:2px;color:#161210;background:linear-gradient(140deg,#EFD9A6,#C9A227)}
+.tag.alt{background:rgba(22,18,16,.85);color:#EFE6D3;border:1px solid rgba(201,162,39,.4)}
+.card .body{padding:11px 12px 13px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card .where{display:flex;justify-content:space-between;font-size:10px;color:#9C917D}
+.card h3{font-family:'Noto Kufi Arabic',sans-serif;font-weight:400;font-size:12.8px;line-height:1.55;color:#F1E8D6}
+.price{display:flex;align-items:baseline;gap:7px;margin-top:auto}
+.price b{font-family:'Reem Kufi',sans-serif;font-size:14px;font-weight:700;color:#E8D19A}
+.price s{font-size:10.5px;color:#8A8071}
+.meta{display:flex;gap:10px;font-size:10px;color:#9C917D}
+.stores{display:grid;gap:7px}
+.store{display:flex;align-items:center;gap:13px;padding:12px 15px;border-radius:2px;background:rgba(36,29,24,.9);border:1px solid rgba(201,162,39,.16)}
+.store .rate{font-family:'Reem Kufi',sans-serif;font-size:11px;color:#C9A227;min-width:42px}
+.store b{font-size:12.5px;font-weight:700}
+.store .m{margin-inline-start:auto;font-size:10.5px;color:#9C917D}
+.reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.reel{position:relative;aspect-ratio:9/16;border-radius:3px;overflow:hidden;display:flex;align-items:flex-end;padding:10px;
+  background:linear-gradient(200deg,#1F4E79,#241C16);border:1px solid rgba(201,162,39,.2)}
+.reel b{position:relative;z-index:2;font-size:10.5px;font-weight:700;line-height:1.5;color:#F1E8D6}
+.reel .d{position:absolute;top:8px;inset-inline-start:9px;font-size:9px;color:#C4B79F}
+.reel .play{position:absolute;top:7px;inset-inline-end:7px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:9px;
+  color:#161210;background:linear-gradient(140deg,#EFD9A6,#C9A227)}
+.offer{position:relative;border-radius:4px;padding:clamp(20px,3.6vw,40px);overflow:hidden;
+  background:linear-gradient(150deg,rgba(31,78,121,.55),rgba(22,18,16,.95) 60%,rgba(46,139,139,.3));
+  border:1px solid rgba(201,162,39,.28);box-shadow:0 26px 50px -34px #000}
+.offer h2{font-size:clamp(24px,4vw,40px);color:#F6EEDC}
+.offer h2 span{color:#E8D19A}
+.offer p{margin-top:10px;max-width:620px;font-size:13px;color:#DCD2BE;font-weight:300}
+.packs{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+.pack{border:1px solid rgba(201,162,39,.35);border-radius:2px;padding:6px 12px;font-size:11px;background:rgba(22,18,16,.6);color:#E8DCC4}
+.pack b{display:block;font-size:8.5px;letter-spacing:.18em;color:#C9A227;font-weight:700}
+.btn{display:inline-block;margin-top:18px;padding:11px 24px;border-radius:3px;font-weight:700;font-size:12.5px;color:#161210;
+  background:linear-gradient(140deg,#EFD9A6,#C9A227);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+footer{margin-top:clamp(24px,4vw,48px);padding-block:clamp(22px,3.6vw,40px);border-top:1px solid rgba(201,162,39,.2);background:rgba(16,12,10,.92)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:22px}
+.fgrid h4{font-family:'Reem Kufi',sans-serif;font-size:14px;margin:0 0 7px;color:#F6EEDC}
+.fgrid li{font-size:11.5px;color:#9C917D;padding-block:2px}
+.foot-note{margin-top:20px;padding-top:12px;border-top:1px solid rgba(201,162,39,.16);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:10.5px;color:#9C917D}
+.giant{font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:clamp(38px,10vw,112px);line-height:1;text-align:center;margin-top:18px;color:#C9A227;opacity:.22}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.reels{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:1fr}.nav{display:none}
+  .hero{min-height:78vh;justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="mosaic" aria-hidden="true"></canvas>
+<div id="sheen"></div>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><i>T</i>TRIDOMX</a>
+    <nav class="nav"><a href="#ads">الإعلانات</a><a href="#stores">المتاجر</a><a href="#reels">ريلز</a><a href="#cats">الأقسام</a><a href="#offer">الباقات</a></nav>
+    <a class="cta" href="#offer">تسجيل الدخول</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero wrap">
+    <h1>سوق الثقة — TRIDOMX</h1>
+    <span class="badge">أول موقع موثق في مصر</span>
+    <p class="sub">وثّق حسابك • افتح متجرك • اجذب عملاءك وشاركهم منتجاتك. سوق آمن وواضح للإعلانات والمتاجر والريلز والدعم داخل مصر.</p>
+    <form class="search" onsubmit="return false">
+      <select aria-label="المحافظة"><option>كل المدن</option><option>القاهرة</option><option>البحر الأحمر</option><option>الغردقة</option></select>
+      <input type="search" placeholder="تدور على إيه؟" aria-label="بحث">
+      <button type="submit">بحث</button>
+    </form>
+    <ul class="chips"><li>حسابات موثقة</li><li>متاجر منظمة</li><li>تواصل آمن</li></ul>
+  </section>
+  <section class="sec wrap" id="cats">
+    <div class="sec-head"><span class="num">01</span><h2>الأقسام</h2><span class="line"></span><a class="hint" href="#ads">عرض الكل ←</a></div>
+    <div class="panel"><div class="cats reveal" id="catList"></div></div>
+  </section>
+  <section class="sec wrap" id="ads">
+    <div class="sec-head"><span class="num">02</span><h2>إعلانات VIP</h2><span class="line"></span><a class="hint" href="#offer">اشترك في VIP ←</a></div>
+    <div class="cards reveal" id="vipCards"></div>
+  </section>
+  <section class="sec wrap" id="stores">
+    <div class="sec-head"><span class="num">03</span><h2>متاجر قريبة ومميزة</h2><span class="line"></span><a class="hint" href="#ads">عرض الكل ←</a></div>
+    <div class="stores reveal" id="storeList"></div>
+  </section>
+  <section class="sec wrap" id="reels">
+    <div class="sec-head"><span class="num">04</span><h2>فيديوهات ريلز مميزة</h2><span class="line"></span><a class="hint" href="#offer">عرض الكل ←</a></div>
+    <div class="reels reveal" id="reelList"></div>
+  </section>
+  <section class="sec wrap" id="offer">
+    <div class="offer reveal">
+      <h2>عرض <span>الإطلاق</span></h2>
+      <p>وثّق حسابك واحصل على المميزات مجاناً — عدد محدود. سجّل دخولك أو أنشئ حساباً مجانياً عشان تحفظ إعلاناتك، تراسل البائعين، وتظهر بثقة أكبر داخل TRIDOMX.</p>
+      <div class="packs">
+        <div class="pack"><b>PREMIUM</b>باقة بريميوم</div>
+        <div class="pack"><b>STORE</b>متجر احترافي</div>
+        <div class="pack"><b>FOLLOW</b>ميزة المتابعة</div>
+        <div class="pack"><b>FAV</b>حفظ الإعلانات</div>
+        <div class="pack"><b>CHAT</b>تواصل أسرع</div>
+      </div>
+      <a class="btn" href="#top">إنشاء حساب مجاني</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h4>TRIDOMX</h4><p style="font-size:11.5px;color:#9C917D;max-width:320px">مستقبل التجارة الموثقة. سوق آمن وواضح للإعلانات، المتاجر، الريلز، والدعم داخل مصر.</p></div>
+      <div><h4>السوق</h4><ul><li>الإعلانات</li><li>المتاجر</li><li>الباقات</li><li>دليل البيع والشراء</li></ul></div>
+      <div><h4>الدعم</h4><ul><li>من نحن</li><li>كيف يعمل</li><li>اتصل بنا</li><li>الأمان</li></ul></div>
+    </div>
+    <div class="foot-note"><span>سوق الثقة — بيع وشراء بأمان</span><span>القاهرة · البحر الأحمر · الغردقة</span></div>
+    <div class="giant">TRIDOMX</div>
+  </div>
+</footer>
+<script>
+  var IMG="https://res.cloudinary.com/dfhixrtlq/image/upload/q_auto,f_auto,w_600/souq-images/";
+  var cats=["عقارات","المركبات","سياحة و سفر","خدمات طبية","الالكترونيات","أجهزة كهربائية","موضة و جمال","الأثاث منزلى و مكتبى","وظائف","حيوانات و طيور","خدمات","كتب و تعليم","هوايات و رياضة و مناسبات","مأكولات و مشروبات"];
+  var vip=[
+    {n:"بيجامه قطيفه",p:"500.00",old:"550.00",off:"خصم 9%",img:"fncnxhav5jliiigur0iq.jpg",city:"الغردقة",c:40,l:4,d:"١٥‏/١٢‏/٢٠٢٦"},
+    {n:"بيجامه قطيفه 3 قطع",p:"650.00",img:"nyuht5no37xdda3r4v7d.jpg",city:"الغردقة",c:40,l:4,d:"١٥‏/١٢‏/٢٠٢٦"},
+    {n:"ميلتون",p:"570.00",img:"mssj5n15def0no2et7yo.jpg",city:"البحر الأحمر",c:20,l:2,d:"١٥‏/١٢‏/٢٠٢٦"},
+    {n:"بيجامه هايدى وشين مستورد",p:"650.00",img:"rc6onv2mxwxmbmzv4dzn.jpg",city:"الغردقة",c:10,l:1,d:"١٤‏/١٢‏/٢٠٢٦"},
+    {n:"جاكت تريكو بادى و بنطلون هايدى وشين",p:"830.00",img:"zmiuwsfxbkgq81sgql1f.jpg",city:"الغردقة",c:10,l:1,d:"١٤‏/١٢‏/٢٠٢٦"},
+    {n:"بولار بناتى بطانيه تحفه",p:"220.00",img:"cxnw0malvjw4desn6mj3.jpg",city:"البحر الأحمر",c:20,l:2,d:"٢٤‏/١١‏/٢٠٢٦"},
+    {n:"بيجامه ميلتون مبطن ولادى",p:"550.00",img:"gt4gmnumo1etpjmvujbv.jpg",city:"البحر الأحمر",c:20,l:2,d:"٢٤‏/١١‏/٢٠٢٦"},
+    {n:"بوش ثلاجة 581 لتر نو فروست",p:"51,700.00",img:"ljhxiouwlwerwg1wndhb.jpg",city:"القاهرة",c:30,l:3,d:"٢٣‏/١١‏/٢٠٢٦",store:"بيت الأجهزة"}
+  ];
+  var stores=[{n:"بيت الأجهزة",c:"القاهرة",p:3,r:"5.0"},{n:"مروة ادهم محمود",c:"البحر الأحمر",p:5,r:"0.0"},{n:"Selen",c:"القاهرة",p:37,r:"2.0"},{n:"المتجر",c:"البحر الأحمر",p:11,r:"5.0"},{n:"Mero Store",c:"الغردقة",p:3,r:"5.0"}];
+  var reels=[{t:"للايجار اليومي داخل فيلا منفصله",d:"١ يوليو",v:1},{t:"تجريبى",d:"٨ نوفمبر",v:4},{t:"تجريبى",d:"٨ نوفمبر",v:4},{t:"تجريبي",d:"٦ نوفمبر",v:0},{t:"اعلان",d:"٦ نوفمبر",v:5}];
+  document.getElementById('catList').innerHTML=cats.map(function(c,i){
+    return '<a class="cat" href="#ads"><span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="t">'+c+'</span><span class="c">'+(i+1)+'</span></a>';
+  }).join('');
+  document.getElementById('vipCards').innerHTML=vip.map(function(a){
+    return '<article class="card"><div class="thumb"><img src="'+IMG+a.img+'" alt="'+a.n+'" loading="lazy" width="600" height="450">'
+      +'<div class="tags"><span class="tag">موثق</span>'+(a.off?'<span class="tag alt">'+a.off+'</span>':'')+'</div></div>'
+      +'<div class="body"><div class="where"><span>'+(a.store||'المتجر')+'</span><span>'+a.d+'</span></div>'
+      +'<h3>'+a.n+'</h3><div class="price"><b>'+a.p+' EGP</b>'+(a.old?'<s>'+a.old+'</s>':'')+'</div>'
+      +'<div class="meta"><span>♥ '+a.l+'</span><span>'+a.c+' تعليق</span><span>'+a.city+'</span></div></div></article>';
+  }).join('');
+  document.getElementById('storeList').innerHTML=stores.map(function(s){
+    return '<div class="store"><span class="rate">'+s.r+' ★</span><b>'+s.n+'</b><span class="m">'+s.c+' · '+s.p+' منتج</span></div>';
+  }).join('');
+  document.getElementById('reelList').innerHTML=reels.map(function(r){
+    return '<div class="reel"><span class="play">▶</span><span class="d">'+r.d+' · '+r.v+'</span><b>'+r.t+'</b></div>';
+  }).join('');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.08});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  } else {document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+</script>
+<script>
+(function(){
+  var cv=document.getElementById('mosaic'), sheen=document.getElementById('sheen');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PAL=['#1B3A57','#225F5F','#6B3A28','#3A3226','#23303A','#4A3A2A','#2A4A5A'];
+  function paint(){
+    var w=document.documentElement.clientWidth;
+    var h=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);
+    var dpr=Math.min(window.devicePixelRatio||1,1.5);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px';
+    var x=cv.getContext('2d');
+    x.setTransform(dpr,0,0,dpr,0,0);
+    x.fillStyle='#161210'; x.fillRect(0,0,w,h);
+    var heroEl=document.querySelector('.hero');
+    var heroH=heroEl?heroEl.offsetHeight:700;
+    var heroTop=heroEl?heroEl.offsetTop:0;
+    var mc=document.createElement('canvas');
+    mc.width=w; mc.height=Math.min(h,Math.round(heroTop+heroH));
+    var mx=mc.getContext('2d');
+    mx.fillStyle='#000'; mx.fillRect(0,0,mc.width,mc.height);
+    mx.fillStyle='#fff'; mx.textAlign='center'; mx.direction='rtl'; mx.textBaseline='alphabetic';
+    var hs=Math.min(w*0.175, 250);
+    mx.font='700 '+Math.round(hs)+'px "Reem Kufi", sans-serif';
+    var tw=mx.measureText('سوق الثقة').width;
+    if(tw>w*0.82){hs=hs*w*0.82/tw; mx.font='700 '+Math.round(hs)+'px "Reem Kufi", sans-serif';}
+    mx.fillText('سوق الثقة', w/2, heroTop+heroH*0.46);
+    var hc=document.createElement('canvas'); hc.width=w; hc.height=mc.height;
+    var hx=hc.getContext('2d');
+    hx.fillStyle='#000'; hx.fillRect(0,0,hc.width,hc.height);
+    hx.textAlign='center'; hx.direction='rtl'; hx.textBaseline='alphabetic';
+    hx.font=mx.font; hx.lineJoin='round'; hx.lineWidth=Math.round(w*0.013);
+    hx.strokeStyle='#fff'; hx.strokeText('سوق الثقة', w/2, heroTop+heroH*0.46);
+    var md=mx.getImageData(0,0,mc.width,mc.height).data;
+    var hd=hx.getImageData(0,0,hc.width,hc.height).data;
+    var T=w<700?16:25, G=3;
+    for(var y=0;y<h;y+=T+G){
+      for(var xx=0;xx<w;xx+=T+G){
+        var cx=xx+(T>>1), cy=y+(T>>1), isText=false, isHalo=false;
+        if(cy<mc.height&&cx<mc.width){var idx=((cy|0)*mc.width+(cx|0))*4; isText=md[idx]>128; isHalo=hd[idx]>128;}
+        var col;
+        if(isText){col=((xx/T|0)+(y/T|0))%5===0?'#F7E9C2':'#E4C169';}
+        else if(isHalo){col='#0E0B09';}
+        else{
+          var band=Math.floor((xx*0.7+y*0.5)/(T*6.5));
+          var k=band%PAL.length;
+          if(band%9===4)k=(k+2)%PAL.length;
+          col=PAL[k];
+        }
+        x.fillStyle='#0D0A08'; x.fillRect(xx-1,y-1,T+G+1,T+G+1);
+        x.fillStyle=col; x.fillRect(xx,y,T,T);
+        x.fillStyle='rgba(255,255,255,.13)'; x.fillRect(xx,y,T,Math.max(1,T*0.28));
+        x.fillStyle='rgba(0,0,0,.22)'; x.fillRect(xx,y+T*0.72,T,Math.max(1,T*0.28));
+        if(isText){x.fillStyle='rgba(255,252,238,.55)'; x.fillRect(xx,y,T,Math.max(1,T*0.18));x.fillStyle='rgba(120,80,10,.35)';x.fillRect(xx,y+T*0.8,T,Math.max(1,T*0.2));}
+      }
+    }
+    var vg=x.createRadialGradient(w*0.5,h*0.18,0,w*0.5,h*0.18,Math.max(w,h)*0.8);
+    vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(.55,'rgba(0,0,0,.35)'); vg.addColorStop(1,'rgba(0,0,0,.8)');
+    x.fillStyle=vg; x.fillRect(0,0,w,h);
+  }
+  var done=false;
+  function run(){ if(done)return; done=true; paint(); }
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(run);setTimeout(run,2600);} else run();
+  window.addEventListener('load',function(){setTimeout(function(){done=false;run();},400);});
+  var rz; window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){done=false;run();},300);});
+  if(!reduce){
+    window.addEventListener('pointermove',function(e){
+      sheen.style.setProperty('--mx',e.clientX+'px');
+      sheen.style.setProperty('--my',e.clientY+'px');
+      sheen.style.opacity='1';
+    },{passive:true});
+    window.addEventListener('pointerleave',function(){sheen.style.opacity='0';});
+  }
+})();
+</script>
+</body>
+</html>
