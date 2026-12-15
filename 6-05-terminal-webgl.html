@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIDOMX — بروتوكول الثقة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Sixtyfour&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#04070A;
+    --panel:rgba(6,12,10,.72);
+    --green:#39FF88;
+    --green-dim:#1D7A45;
+    --amber:#FFB000;
+    --text:#C9F5D8;
+    --line:rgba(57,255,136,.22);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text)}
+  body{
+    font-family:'IBM Plex Sans Arabic',sans-serif;font-size:15px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;min-height:100vh;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+  input{font:inherit}
+  img{display:block;max-width:100%}
+  .mono{font-family:'Kode Mono',monospace}
+  .pixel{font-family:'Sixtyfour',monospace;font-variation-settings:'BLED' 0,'SCAN' 0}
+
+  #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;opacity:.85}
+  .scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:
+    radial-gradient(120% 80% at 50% 0%,rgba(4,7,10,.35),rgba(4,7,10,.92) 70%),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);}
+  .shell{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:18px clamp(12px,3vw,28px) 40px}
+
+  /* ---------- terminal chrome ---------- */
+  .term{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(3px);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 30px 80px rgba(0,0,0,.6)}
+  .term__bar{
+    display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);
+    background:rgba(57,255,136,.05);
+  }
+  .dots{display:flex;gap:6px}
+  .dots i{width:9px;height:9px;border-radius:50%;background:#22402f;display:block}
+  .dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+  .term__path{font-family:'Kode Mono',monospace;font-size:11px;color:var(--green-dim);letter-spacing:.06em}
+  .term__right{margin-inline-start:auto;font-family:'Kode Mono',monospace;font-size:10.5px;color:var(--green-dim);display:flex;gap:12px;align-items:center}
+  .live{display:inline-flex;align-items:center;gap:5px}
+  .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  /* ---------- header row ---------- */
+  .topline{display:flex;align-items:center;gap:14px;padding:14px 0 12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(57,255,136,.4))}
+  .brand b{font-family:'Sixtyfour',monospace;font-variation-settings:'BLED' 0,'SCAN' 0;font-weight:400;font-size:17px;color:var(--green);letter-spacing:.02em}
+  nav{margin-inline-start:auto;display:flex;gap:16px;font-family:'Kode Mono',monospace;font-size:11.5px;color:#7fc79c}
+  nav a:hover{color:var(--green)}
+  .promptbtn{border:1px solid var(--line);padding:6px 12px;font-family:'Kode Mono',monospace;font-size:11px;color:var(--green)}
+  .promptbtn:hover{background:rgba(57,255,136,.1)}
+  @media(max-width:700px){nav{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(16px,3vw,34px);align-items:center;padding:clamp(16px,4vw,40px) 0 clamp(18px,4vw,40px)}
+  .hero__cmd{font-family:'Kode Mono',monospace;font-size:12px;color:var(--green-dim);margin-bottom:10px}
+  .hero__cmd b{color:var(--green)}
+  h1{
+    font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;
+    font-size:clamp(30px,5.4vw,62px);line-height:1.08;letter-spacing:-.01em;color:#E7FFF0;
+    text-shadow:0 0 26px rgba(57,255,136,.25);
+  }
+  h1 .glow{color:var(--green)}
+  h1 .cursor{display:inline-block;width:.5em;height:.92em;background:var(--green);vertical-align:-.08em;margin-inline-start:.12em;animation:blink 1.05s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero p{margin-top:14px;color:#9FD9B6;max-width:46ch;font-size:14.5px}
+  .hero__meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-family:'Kode Mono',monospace;font-size:11px;color:#6fb98a}
+  .hero__meta b{color:var(--green);display:block;font-size:13px}
+
+  /* console log */
+  .console{margin-top:18px;border:1px solid var(--line);background:rgba(4,10,7,.8);padding:12px;font-family:'Kode Mono',monospace;font-size:11.5px;line-height:1.9;min-height:132px}
+  .console div{opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
+  .console div.on{opacity:1;transform:none}
+  .console .ok{color:var(--green)}
+  .console .dim{color:#5f8f74}
+  .console .warn{color:var(--amber)}
+
+  /* ---------- 3D cube ---------- */
+  .stage{perspective:900px;display:grid;place-items:center;min-height:clamp(240px,34vw,340px)}
+  .cube{position:relative;width:clamp(120px,20vw,168px);height:clamp(120px,20vw,168px);transform-style:preserve-3d;will-change:transform}
+  .cube__face{
+    position:absolute;inset:0;border:1px solid rgba(57,255,136,.55);
+    display:grid;place-items:center;text-align:center;
+    background:rgba(57,255,136,.04);
+    font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;font-size:15px;color:#D8FFE8;
+    box-shadow:inset 0 0 30px rgba(57,255,136,.12);
+  }
+  .cube__face span{font-family:'Kode Mono',monospace;font-size:9.5px;color:var(--green-dim);display:block;margin-top:5px;letter-spacing:.1em}
+  .f1{transform:translateZ(clamp(60px,10vw,84px))}
+  .f2{transform:rotateY(180deg) translateZ(clamp(60px,10vw,84px))}
+  .f3{transform:rotateY(90deg) translateZ(clamp(60px,10vw,84px))}
+  .f4{transform:rotateY(-90deg) translateZ(clamp(60px,10vw,84px))}
+  .f5{transform:rotateX(90deg) translateZ(clamp(60px,10vw,84px))}
+  .f6{transform:rotateX(-90deg) translateZ(clamp(60px,10vw,84px))}
+
+  /* ---------- section ---------- */
+  section{padding:clamp(20px,4vw,40px) 0}
+  .sechead{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px;flex-wrap:wrap}
+  .sechead .idx{font-family:'Kode Mono',monospace;font-size:11px;color:var(--green-dim)}
+  .sechead h2{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;font-size:clamp(19px,2.6vw,27px);color:#E7FFF0}
+  .sechead .hint{margin-inline-start:auto;font-family:'Kode Mono',monospace;font-size:10.5px;color:#5f8f74}
+
+  /* command input */
+  .cmdbar{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:8px 10px;background:rgba(4,10,7,.8);margin-bottom:14px}
+  .cmdbar span{font-family:'Kode Mono',monospace;font-size:12px;color:var(--green)}
+  .cmdbar input{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:'Kode Mono',monospace;font-size:12px;min-width:0}
+  .cmdbar input::placeholder{color:#4a7360}
+  .cmdbar .tag{font-family:'Kode Mono',monospace;font-size:10px;color:#4a7360}
+
+  /* categories as ls output */
+  .ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+  .lsrow{
+    display:flex;align-items:center;gap:8px;border:1px solid rgba(57,255,136,.14);
+    padding:7px 9px;font-family:'Kode Mono',monospace;font-size:11.5px;color:#B8EFCD;
+    transition:background .15s,border-color .15s;
+  }
+  .lsrow:hover{background:rgba(57,255,136,.08);border-color:rgba(57,255,136,.4)}
+  .lsrow .d{color:var(--green);opacity:.7}
+  .lsrow .nm{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:13px;color:#DDFBE8}
+  .lsrow .ct{margin-inline-start:auto;color:#5f8f74;font-size:10.5px}
+  .lsrow.hide{display:none}
+
+  /* listings as log */
+  .log{border:1px solid var(--line);background:rgba(4,10,7,.72)}
+  .log__row{
+    display:grid;grid-template-columns:88px 58px 1fr 130px 116px;gap:12px;align-items:center;
+    padding:9px 12px;border-bottom:1px solid rgba(57,255,136,.1);
+    font-family:'Kode Mono',monospace;font-size:11.5px;color:#A9E4C0;
+  }
+  .log__row:last-child{border-bottom:none}
+  .log__row:hover{background:rgba(57,255,136,.06)}
+  .log__row .ts{color:#4f7a63}
+  .log__row img{width:44px;height:44px;object-fit:cover;border:1px solid rgba(57,255,136,.25);filter:saturate(.7) contrast(1.1)}
+  .log__row .nm{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:13px;color:#E2FFF0;line-height:1.35}
+  .log__row .nm small{display:block;font-family:'Kode Mono',monospace;font-size:10px;color:#4f7a63;margin-top:2px}
+  .log__row .pr{color:var(--green);text-align:end}
+  .log__row .st{text-align:end;font-size:10.5px}
+  .st--ok{color:var(--green)}
+  .st--vip{color:var(--amber)}
+  @media(max-width:820px){
+    .log__row{grid-template-columns:52px 1fr auto;grid-template-areas:"img name price" "img meta state";gap:4px 10px}
+    .log__row .ts{display:none}
+    .log__row img{grid-area:img}
+    .log__row .nm{grid-area:name}
+    .log__row .pr{grid-area:price}
+    .log__row .st{grid-area:state}
+  }
+
+  /* stores & reels */
+  .cols{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(14px,2.6vw,26px)}
+  .pane{border:1px solid var(--line);background:rgba(4,10,7,.7);padding:12px}
+  .pane h3{font-family:'Kode Mono',monospace;font-size:11px;color:var(--green-dim);letter-spacing:.12em;margin-bottom:10px}
+  .pane__row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(57,255,136,.14);font-size:13px}
+  .pane__row:last-child{border-bottom:none}
+  .pane__row b{font-weight:600;color:#E2FFF0}
+  .pane__row .m{font-family:'Kode Mono',monospace;font-size:10.5px;color:#5f8f74}
+  .pane__row .r{margin-inline-start:auto;font-family:'Kode Mono',monospace;font-size:11px;color:var(--green)}
+  @media(max-width:780px){.cols{grid-template-columns:1fr}}
+
+  /* offer */
+  .offer{border:1px solid var(--line);background:linear-gradient(180deg,rgba(57,255,136,.08),rgba(4,10,7,.85));padding:clamp(16px,3vw,30px);display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(14px,3vw,30px);align-items:center}
+  .offer h2{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;font-size:clamp(22px,3.2vw,36px);line-height:1.15;color:#E9FFF2}
+  .offer h2 em{font-style:normal;color:var(--green);text-shadow:0 0 20px rgba(57,255,136,.4)}
+  .offer p{margin-top:10px;color:#9FD9B6;font-size:14px;max-width:46ch}
+  .offer__acts{display:grid;gap:8px}
+  .obtn{display:block;text-align:center;border:1px solid var(--green);color:var(--green);padding:10px 16px;font-family:'Kode Mono',monospace;font-size:12px;letter-spacing:.04em}
+  .obtn--solid{background:var(--green);color:#04120A;font-weight:700}
+  .obtn:hover{filter:brightness(1.15)}
+  @media(max-width:760px){.offer{grid-template-columns:1fr}}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);margin-top:clamp(20px,4vw,40px);padding-top:18px}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:22px}
+  .foot h4{font-family:'Kode Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--green-dim);margin-bottom:8px}
+  .foot p{font-size:12.5px;color:#7fc79c;max-width:34ch}
+  .foot ul{list-style:none;display:grid;gap:5px;font-size:12.5px;color:#A9E4C0}
+  .foot ul a:hover{color:var(--green)}
+  .legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(57,255,136,.12);margin-top:18px;padding-top:10px;font-family:'Kode Mono',monospace;font-size:10.5px;color:#4f7a63}
+  @media(max-width:760px){.foot{grid-template-columns:1fr}}
+  @media(max-width:900px){.hero{grid-template-columns:1fr}}
+  @media(max-width:700px){
+    .term__path{display:none}
+    .stage{min-height:190px;padding:10px 0}
+    .hero{padding:6px 0 22px}
+    .hero__meta{gap:12px}
+  }
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+
+<div class="shell">
+
+  <div class="term">
+    <div class="term__bar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <span class="term__path">tridomx@souq:~ / protocol/trust</span>
+      <div class="term__right">
+        <span class="live">LIVE</span>
+        <span>SSL · موثق</span>
+      </div>
+    </div>
+
+    <div class="topline">
+      <a class="brand" href="#">
+        <img src="https://tridomx.com/logo.png" alt="TRIDOMX">
+        <b>TRIDOMX</b>
+      </a>
+      <nav>
+        <a href="#cats">./categories</a>
+        <a href="#ads">./listings</a>
+        <a href="#stores">./stores</a>
+        <a href="#reels">./reels</a>
+      </nav>
+      <a class="promptbtn" href="#offer">$ add_listing</a>
+    </div>
+
+    <div class="hero">
+      <div>
+        <div class="hero__cmd"><b>&gt;_</b> init trust_protocol --market=eg --verified=true</div>
+        <h1>أمانك <span class="glow">أولاً</span> — أول موقع موثق في مصر<span class="cursor" aria-hidden="true"></span></h1>
+        <p>وثق حسابك • افتح متجرك • اجذب عملاءك وشاركهم منتجاتك. سوق آمن وواضح للإعلانات، المتاجر، الريلز، والدعم داخل مصر.</p>
+        <div class="hero__meta">
+          <div><b>حسابات موثقة</b>verified_accounts</div>
+          <div><b>متاجر منظمة</b>organized_stores</div>
+          <div><b>تواصل آمن</b>safe_channel</div>
+        </div>
+        <div class="console" id="console" aria-live="polite"></div>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="cube" id="cube">
+          <div class="cube__face f1">أمانك أولاً<span>SECURITY</span></div>
+          <div class="cube__face f2">سوق الثقة<span>MARKET</span></div>
+          <div class="cube__face f3">موثق<span>VERIFIED</span></div>
+          <div class="cube__face f4">منظم<span>ORGANIZED</span></div>
+          <div class="cube__face f5">آمن<span>SAFE</span></div>
+          <div class="cube__face f6">TRIDOMX<span>EG</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="cats">
+    <div class="sechead">
+      <span class="idx">01</span>
+      <h2>الأقسام</h2>
+      <span class="hint">ls /categories — اكتب للتصفية</span>
+    </div>
+    <div class="cmdbar">
+      <span>tridomx@eg:~$</span>
+      <input id="filter" type="text" placeholder="ls categories | grep ..." aria-label="تصفية الأقسام">
+      <span class="tag" id="filterCount">14 items</span>
+    </div>
+    <div class="ls" id="lsGrid"></div>
+  </section>
+
+  <section id="ads">
+    <div class="sechead">
+      <span class="idx">02</span>
+      <h2>إعلانات VIP 💎</h2>
+      <span class="hint">tail -f /listings/vip — إعلانات حصرية من مشتركي باقة VIP</span>
+    </div>
+    <div class="log" id="logList"></div>
+  </section>
+
+  <section id="stores">
+    <div class="sechead">
+      <span class="idx">03</span>
+      <h2>المتاجر والريلز</h2>
+      <span class="hint">متاجر قريبة ومميزة · فيديوهات ريلز مميزة</span>
+    </div>
+    <div class="cols">
+      <div class="pane">
+        <h3>~/stores — واجهات منظمة لبائعين نشطين وموثوقين</h3>
+        <div id="storeList"></div>
+      </div>
+      <div class="pane">
+        <h3>~/reels — مشاهدة سريعة</h3>
+        <div id="reelList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="offer">
+    <div class="offer">
+      <div>
+        <div class="hero__cmd"><b>&gt;_</b> claim --launch-offer --limited</div>
+        <h2>وثّق حسابك واحصل على <em>المميزات مجاناً</em> — عدد محدود</h2>
+        <p>سجّل دخولك أو أنشئ حسابًا مجانيًا عشان تحفظ إعلاناتك، تراسل البائعين، وتظهر بثقة أكبر داخل TRIDOMX. دقيقة واحدة وتبدأ تستخدم السوق بذكاء.</p>
+      </div>
+      <div class="offer__acts">
+        <a class="obtn obtn--solid" href="#">./create_account --free</a>
+        <a class="obtn" href="#">./login</a>
+        <a class="obtn" href="#">./premium · ./store · ./follow</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <div>
+        <h4>TRIDOMX</h4>
+        <p>مستقبل التجارة الموثقة. سوق آمن وواضح للإعلانات، المتاجر، الريلز، والدعم داخل مصر.</p>
+      </div>
+      <div>
+        <h4>السوق</h4>
+        <ul><li><a href="#">الإعلانات</a></li><li><a href="#">المتاجر</a></li><li><a href="#">الباقات</a></li><li><a href="#">دليل البيع والشراء</a></li></ul>
+      </div>
+      <div>
+        <h4>الدعم</h4>
+        <ul><li><a href="#">من نحن</a></li><li><a href="#">كيف يعمل</a></li><li><a href="#">اتصل بنا</a></li><li><a href="#">الأمان</a></li></ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>سوق الثقة — بيع وشراء بأمان</span>
+      <span>exit 0 · القاهرة · البحر الأحمر · الغردقة</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- WebGL background ---------------- */
+  var canvas = document.getElementById('gl');
+  var gl = null;
+  try {
+    gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  } catch (e) { gl = null; }
+
+  if (!gl) {
+    canvas.style.display = 'none';
+    document.body.style.background =
+      'radial-gradient(120% 70% at 50% 100%, #0b2a1a 0%, #04070a 62%)';
+  } else {
+    var vs = [
+      'attribute vec2 p;',
+      'void main(){ gl_Position = vec4(p, 0.0, 1.0); }'
+    ].join('\n');
+    var fs = [
+      'precision mediump float;',
+      'uniform vec2 res;',
+      'uniform float t;',
+      'float gridLine(vec2 g){',
+      '  vec2 f = abs(fract(g) - 0.5);',
+      '  float l = min(f.x, f.y);',
+      '  return smoothstep(0.06, 0.0, l);',
+      '}',
+      'void main(){',
+      '  vec2 uv = (gl_FragCoord.xy * 2.0 - res) / res.y;',
+      '  vec3 col = vec3(0.012, 0.024, 0.019);',
+      '  float horizon = 0.06;',
+      '  float y = uv.y - horizon;',
+      '  if (y < 0.0) {',
+      '    float depth = 1.0 / max(-y, 0.0008);',
+      '    float z = depth * 0.16 - t * 0.35;',
+      '    vec2 g = vec2(uv.x * depth * 0.42, z);',
+      '    float l = gridLine(g);',
+      '    float fade = smoothstep(0.0, -0.55, y);',
+      '    col += vec3(0.20, 1.0, 0.53) * l * fade * 0.42;',
+      '    col += vec3(0.05, 0.30, 0.14) * fade * 0.35;',
+      '  }',
+      '  float sweep = smoothstep(0.14, 0.0, abs(uv.y - horizon - sin(t * 0.35) * 0.16));',
+      '  col += vec3(0.16, 0.95, 0.45) * sweep * 0.09;',
+      '  float scan = 0.9 + 0.1 * sin(gl_FragCoord.y * 2.4);',
+      '  col *= scan;',
+      '  col *= 1.0 - 0.35 * smoothstep(0.55, 1.5, length(uv));',
+      '  gl_FragColor = vec4(col, 1.0);',
+      '}'
+    ].join('\n');
+
+    function shader(type, src){
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { return null; }
+      return s;
+    }
+    var v = shader(gl.VERTEX_SHADER, vs);
+    var f = shader(gl.FRAGMENT_SHADER, fs);
+    if (v && f) {
+      var prog = gl.createProgram();
+      gl.attachShader(prog, v);
+      gl.attachShader(prog, f);
+      gl.linkProgram(prog);
+      if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        gl.useProgram(prog);
+        var buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+        var loc = gl.getAttribLocation(prog, 'p');
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        var uRes = gl.getUniformLocation(prog, 'res');
+        var uT = gl.getUniformLocation(prog, 't');
+
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var start = performance.now();
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        function size(){
+          var w = Math.floor(canvas.clientWidth * dpr);
+          var h = Math.floor(canvas.clientHeight * dpr);
+          if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w; canvas.height = h;
+          }
+          gl.viewport(0, 0, canvas.width, canvas.height);
+        }
+
+        function draw(){
+          size();
+          var t = (performance.now() - start) / 1000;
+          gl.uniform2f(uRes, canvas.width, canvas.height);
+          gl.uniform1f(uT, reduce ? 0 : t);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+          if (!reduce) requestAnimationFrame(draw);
+        }
+        draw();
+      }
+    } else {
+      canvas.style.display = 'none';
+      document.body.style.background =
+        'radial-gradient(120% 70% at 50% 100%, #0b2a1a 0%, #04070a 62%)';
+    }
+  }
+
+  /* ---------------- 3D cube ---------------- */
+  var cube = document.getElementById('cube');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (cube) {
+    if (reduceMotion) {
+      cube.style.transform = 'rotateX(-18deg) rotateY(-28deg)';
+    } else {
+      var t0 = performance.now();
+      (function spin(){
+        var t = (performance.now() - t0) / 1000;
+        cube.style.transform = 'rotateX(' + (-16 + Math.sin(t * 0.5) * 8).toFixed(2) + 'deg) rotateY(' + (t * 22).toFixed(2) + 'deg)';
+        requestAnimationFrame(spin);
+      })();
+    }
+  }
+
+  /* ---------------- console log typing ---------------- */
+  var lines = [
+    {c:'ok',   t:'[ok]   boot trust_protocol v1.0'},
+    {c:'dim',  t:'[..]   loading market: egypt'},
+    {c:'ok',   t:'[ok]   verified_accounts ......... 1'},
+    {c:'ok',   t:'[ok]   organized_stores ......... 5'},
+    {c:'ok',   t:'[ok]   safe_channel ............. 1'},
+    {c:'warn', t:'[!!]   launch_offer: limited slots'}
+  ];
+  var box = document.getElementById('console');
+  if (box) {
+    lines.forEach(function(l, i){
+      var d = document.createElement('div');
+      d.className = l.c;
+      d.textContent = l.t;
+      box.appendChild(d);
+      setTimeout(function(){ d.classList.add('on'); }, 220 + i * 320);
+    });
+  }
+
+  /* ---------------- content ---------------- */
+  var IMG = "https://res.cloudinary.com/dfhixrtlq/image/upload/q_auto,f_auto,w_200/";
+
+  var cats = ["عقارات","المركبات","سياحة و سفر","خدمات طبية","الالكترونيات","أجهزة كهربائية","موضة و جمال","الأثاث منزلى و مكتبى","وظائف","حيوانات و طيور","خدمات","كتب و تعليم","هوايات و رياضة و مناسبات","مأكولات و مشروبات"];
+
+  var listings = [
+    {n:"بيجامه قطيفه", p:"500.00", img:"souq-images/fncnxhav5jliiigur0iq.jpg", city:"الغردقة", st:"موثق", ts:"15/12", sub:"من متجر · خصم 9%"},
+    {n:"بيجامه قطيفه 3 قطع", p:"650.00", img:"souq-images/nyuht5no37xdda3r4v7d.jpg", city:"الغردقة", st:"موثق", ts:"15/12", sub:"من متجر"},
+    {n:"ميلتون", p:"570.00", img:"souq-images/mssj5n15def0no2et7yo.jpg", city:"البحر الأحمر", st:"مميز", ts:"15/12", sub:"من متجر"},
+    {n:"بيجامه هايدى وشين مستورد", p:"650.00", img:"souq-images/rc6onv2mxwxmbmzv4dzn.jpg", city:"الغردقة", st:"موثق", ts:"14/12", sub:"من متجر"},
+    {n:"جاكت تريكو بادى و بنطلون", p:"830.00", img:"souq-images/zmiuwsfxbkgq81sgql1f.jpg", city:"الغردقة", st:"VIP", ts:"14/12", sub:"من متجر"},
+    {n:"بولار بناتى بطانيه تحفه", p:"220.00", img:"souq-images/cxnw0malvjw4desn6mj3.jpg", city:"البحر الأحمر", st:"مميز", ts:"24/11", sub:"من متجر"},
+    {n:"بيجامه ميلتون مبطن ولادى", p:"550.00", img:"souq-images/gt4gmnumo1etpjmvujbv.jpg", city:"البحر الأحمر", st:"موثق", ts:"24/11", sub:"من متجر"},
+    {n:"بوش ثلاجة 581 لتر KDN76XI3E9", p:"51,700.00", img:"souq-images/ljhxiouwlwerwg1wndhb.jpg", city:"القاهرة", st:"VIP", ts:"23/11", sub:"بيت الأجهزة"},
+    {n:"هونر X7e 128 جيجا / رام 6", p:"13,200.00", img:"souq-images/nvqrhj8hq5ztk3d7ngsx.jpg", city:"القاهرة", st:"من متجر", ts:"23/11", sub:"بيت الأجهزة"},
+    {n:"هونر 600 256 جيجا / رام 8 — 5G", p:"30,250.00", img:"souq-images/j8viu7trfkqenwk5zhb3.jpg", city:"القاهرة", st:"من متجر", ts:"23/11", sub:"بيت الأجهزة"}
+  ];
+
+  var stores = [
+    {n:"بيت الأجهزة", c:"القاهرة", p:3, r:"5.0"},
+    {n:"مروة ادهم محمود", c:"البحر الأحمر", p:5, r:"0.0"},
+    {n:"Selen", c:"القاهرة", p:37, r:"2.0"},
+    {n:"المتجر", c:"البحر الأحمر", p:11, r:"5.0"},
+    {n:"Mero Store", c:"الغردقة", p:3, r:"5.0"}
+  ];
+
+  var reels = [
+    {t:"للايجار اليومي داخل فيلا منفصله", d:"1 يوليو", v:1},
+    {t:"تجريبى", d:"8 نوفمبر", v:4},
+    {t:"تجريبى", d:"8 نوفمبر", v:4},
+    {t:"تجريبي", d:"6 نوفمبر", v:0},
+    {t:"اعلان", d:"6 نوفمبر", v:5}
+  ];
+
+  var lsGrid = document.getElementById('lsGrid');
+  lsGrid.innerHTML = cats.map(function(c, i){
+    return '<a class="lsrow" href="#ads" data-name="'+c+'"><span class="d">drwx</span><span class="nm">'+c+'</span><span class="ct">'+String(i+1).padStart(2,'0')+'</span></a>';
+  }).join('');
+
+  document.getElementById('logList').innerHTML = listings.map(function(a){
+    return '<div class="log__row">'
+      +'<span class="ts">'+a.ts+' 20:41</span>'
+      +'<img src="'+IMG+a.img+'" alt="'+a.n+'" loading="lazy">'
+      +'<span class="nm">'+a.n+'<small>'+a.sub+' · '+a.city+'</small></span>'
+      +'<span class="pr">'+a.p+' EGP</span>'
+      +'<span class="st '+(a.st==='VIP'?'st--vip':'st--ok')+'">✓ '+a.st+'</span>'
+      +'</div>';
+  }).join('');
+
+  document.getElementById('storeList').innerHTML = stores.map(function(s){
+    return '<div class="pane__row"><b>'+s.n+'</b><span class="m">'+s.c+' · '+s.p+' منتج</span><span class="r">'+s.r+' ★</span></div>';
+  }).join('');
+
+  document.getElementById('reelList').innerHTML = reels.map(function(r){
+    return '<div class="pane__row"><span class="m">▶</span><b style="font-size:12.5px">'+r.t+'</b><span class="r">'+r.d+'</span></div>';
+  }).join('');
+
+  /* ---------------- filter: type to grep the categories ---------------- */
+  var input = document.getElementById('filter');
+  var count = document.getElementById('filterCount');
+  var rows = [].slice.call(document.querySelectorAll('.lsrow'));
+  input.addEventListener('input', function(){
+    var q = input.value.trim();
+    var shown = 0;
+    rows.forEach(function(r){
+      var hit = !q || r.getAttribute('data-name').indexOf(q) !== -1;
+      r.classList.toggle('hide', !hit);
+      if (hit) shown++;
+    });
+    count.textContent = shown + ' items';
+  });
+})();
+</script>
+</body>
+</html>

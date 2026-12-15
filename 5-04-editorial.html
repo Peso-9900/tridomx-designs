@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIDOMX — السجل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --news:#FAF7F0;
+    --ink:#101010;
+    --rule:#101010;
+    --hair:rgba(16,16,16,.22);
+    --red:#B3261E;
+    --grey:#6A6A64;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--news);color:var(--ink);
+    font-family:'IBM Plex Sans Arabic',sans-serif;font-size:16px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+  img{display:block;max-width:100%}
+  .page{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3.4vw,40px)}
+  .serif{font-family:'Amiri',serif}
+  .display{font-family:'Instrument Serif',serif;letter-spacing:-.01em}
+  .sans{font-family:'Archivo',sans-serif}
+  .mono{font-family:'Chivo Mono',monospace}
+  .kicker{
+    font-family:'Archivo',sans-serif;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--grey);
+  }
+  .rule{border-top:1px solid var(--rule)}
+  .hair{border-top:1px solid var(--hair)}
+
+  /* ---------- masthead ---------- */
+  .masthead{border-bottom:2px solid var(--rule);padding-top:14px}
+  .masthead__top{display:flex;align-items:center;gap:16px;padding-bottom:10px}
+  .masthead__top .date{font-size:11px;color:var(--grey);letter-spacing:.1em}
+  .masthead__top .nav{margin-inline-start:auto;display:flex;gap:18px;font-size:12px;font-weight:500}
+  .masthead__top .nav a:hover{color:var(--red)}
+  .masthead__top .sub{font-size:11px;border:1px solid var(--ink);padding:3px 9px;letter-spacing:.08em}
+  .masthead__mid{display:flex;align-items:flex-end;gap:18px;padding:10px 0 12px;border-top:1px solid var(--hair)}
+  .masthead__mid img{width:44px;height:44px;object-fit:contain}
+  .masthead__mid h1{
+    font-family:'Instrument Serif',serif;font-weight:400;
+    font-size:clamp(32px,6.4vw,80px);line-height:.9;letter-spacing:-.02em;
+  }
+  .masthead__mid h1 span{color:var(--red)}
+  .masthead__mid .ar{
+    font-family:'Amiri',serif;font-size:clamp(17px,2.2vw,26px);line-height:1.2;
+    padding-bottom:6px;max-width:22ch;
+  }
+  .masthead__mid .meta{margin-inline-start:auto;text-align:end;font-size:10.5px;color:var(--grey);letter-spacing:.1em;line-height:1.8}
+
+  /* ---------- front page ---------- */
+  .front{display:grid;grid-template-columns:repeat(12,1fr);gap:0;padding:26px 0 30px}
+  .front__lede{grid-column:1 / 9;padding-inline-end:26px;border-inline-end:1px solid var(--hair)}
+  .front__lede h2{
+    font-family:'Amiri',serif;font-weight:700;
+    font-size:clamp(26px,4.2vw,52px);line-height:1.32;letter-spacing:-.01em;text-wrap:balance;
+  }
+  .front__lede .dek{font-size:clamp(15px,1.6vw,19px);color:#33332e;margin-top:14px;max-width:52ch}
+  .front__lede .byline{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:var(--grey);letter-spacing:.08em;border-top:1px solid var(--hair);padding-top:8px}
+  .lede__body{margin-top:16px;column-count:2;column-gap:26px;font-size:14.5px;line-height:1.75}
+  .lede__body p+p{margin-top:10px}
+  .lede__body p:first-child::first-letter{
+    font-family:'Amiri',serif;font-size:3.4em;float:right;line-height:.82;
+    padding-inline-end:8px;padding-top:4px;font-weight:700;color:var(--red);
+  }
+  .front__side{grid-column:9 / 13;padding-inline-start:22px}
+  .side__box+.side__box{margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}
+  .side__box h3{font-family:'Amiri',serif;font-size:20px;font-weight:700;margin-bottom:8px}
+  .side__list{list-style:none;display:grid;gap:8px;font-size:13.5px}
+  .side__list li{display:flex;gap:10px;align-items:baseline}
+  .side__list .n{font-family:'Chivo Mono',monospace;font-size:10px;color:var(--red)}
+  .side__list a{border-bottom:1px solid transparent}
+  .side__list a:hover{border-bottom-color:var(--ink)}
+  .trustline{display:grid;gap:6px;font-size:12.5px;margin-top:6px}
+  .trustline div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--hair);padding-bottom:4px}
+  .trustline b{font-weight:600}
+  .searchbar{display:flex;border:1px solid var(--ink);margin-top:12px}
+  .searchbar select,.searchbar input{border:none;outline:none;background:none;padding:9px 10px;font:inherit;font-size:12.5px;min-width:0}
+  .searchbar select{border-inline-end:1px solid var(--hair);font-weight:600;max-width:110px}
+  .searchbar input{flex:1}
+  .searchbar button{background:var(--ink);color:var(--news);padding:0 14px;font-size:12px;font-weight:600}
+
+  /* ---------- sections ---------- */
+  section{padding:26px 0}
+  .sec__head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--rule);padding-bottom:8px;margin-bottom:16px}
+  .sec__head .n{font-family:'Chivo Mono',monospace;font-size:12px;color:var(--red)}
+  .sec__head h2{font-family:'Amiri',serif;font-size:clamp(22px,3vw,34px);font-weight:700}
+  .sec__head .note{margin-inline-start:auto;font-size:11px;color:var(--grey);letter-spacing:.06em}
+
+  /* categories as index */
+  .index{columns:2;column-gap:34px}
+  .index__row{
+    display:flex;align-items:baseline;gap:8px;padding:6px 0;
+    border-bottom:1px dotted var(--hair);font-size:14px;break-inside:avoid;
+  }
+  .index__row .no{font-family:'Chivo Mono',monospace;font-size:10px;color:var(--grey)}
+  .index__row .t{font-weight:500}
+  .index__row .dots{flex:1;border-bottom:1px dotted var(--hair);transform:translateY(-3px)}
+  .index__row .c{font-family:'Chivo Mono',monospace;font-size:11px;color:var(--red)}
+  .index__row:hover .t{color:var(--red)}
+
+  /* classifieds table */
+  .table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .table thead th{
+    text-align:start;font-family:'Archivo',sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--grey);border-bottom:1px solid var(--rule);padding:0 8px 8px 0;font-weight:600;
+  }
+  .table tbody tr{border-bottom:1px solid var(--hair);transition:background .2s}
+  .table tbody tr:hover{background:#F2EDE2}
+  .table td{padding:11px 8px 11px 0;vertical-align:top}
+  .table .id{font-family:'Chivo Mono',monospace;font-size:11px;color:var(--grey);width:64px}
+  .table .thumb{width:64px}
+  .table .thumb img{width:56px;height:56px;object-fit:cover;filter:saturate(.9)}
+  .table .name{font-weight:600;line-height:1.4}
+  .table .name small{display:block;font-weight:400;color:var(--grey);font-size:11.5px;margin-top:2px}
+  .table .city{font-size:12.5px;color:#3a3a34}
+  .table .price{font-family:'Chivo Mono',monospace;font-size:13px;white-space:nowrap}
+  .table .state{font-size:11px;letter-spacing:.06em}
+  .badge{display:inline-block;border:1px solid var(--ink);padding:1px 6px;font-size:10px;letter-spacing:.08em}
+  .badge--red{background:var(--red);color:var(--news);border-color:var(--red)}
+  .badge--solid{background:var(--ink);color:var(--news)}
+  @media(max-width:780px){
+    .table thead{display:none}
+    .table,.table tbody,.table tr,.table td{display:block;width:100%}
+    .table tr{display:grid;grid-template-columns:56px 1fr auto;grid-template-areas:"thumb name price" "thumb city state";gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--hair)}
+    .table td{padding:0;border:none}
+    .table .thumb{grid-area:thumb}
+    .table .name{grid-area:name}
+    .table .city{grid-area:city}
+    .table .price{grid-area:price;text-align:end}
+    .table .state{grid-area:state;text-align:end}
+    .table .id{display:none}
+  }
+
+  /* feature spread */
+  .spread{display:grid;grid-template-columns:repeat(12,1fr);gap:0;border-top:1px solid var(--rule);padding-top:20px}
+  .spread__fig{grid-column:1 / 6;padding-inline-end:22px}
+  .spread__fig img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--hair)}
+  .spread__fig figcaption{font-size:10.5px;color:var(--grey);margin-top:6px;letter-spacing:.04em;line-height:1.5}
+  .spread__txt{grid-column:6 / 13;padding-inline-start:22px;border-inline-start:1px solid var(--hair)}
+  .spread__txt h3{font-family:'Amiri',serif;font-size:clamp(24px,3.4vw,40px);line-height:1.32;font-weight:700}
+  .spread__txt .price{font-family:'Instrument Serif',serif;font-size:clamp(30px,4vw,48px);line-height:1;margin-top:12px}
+  .spread__txt .price small{font-family:'Chivo Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--grey);margin-inline-start:8px}
+  .spread__txt .price s{font-family:'Chivo Mono',monospace;font-size:12px;color:var(--grey);margin-inline-start:10px}
+  .spread__txt p{font-size:14.5px;margin-top:14px;max-width:46ch;column-count:2;column-gap:22px}
+  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:16px;border-top:1px solid var(--hair)}
+  .fact{padding:9px 0;border-bottom:1px solid var(--hair);font-size:12.5px;display:flex;justify-content:space-between;gap:8px}
+  .fact:nth-child(odd){padding-inline-end:14px;border-inline-end:1px solid var(--hair)}
+  .fact:nth-child(even){padding-inline-start:14px}
+  .fact b{font-family:'Chivo Mono',monospace;font-size:11.5px}
+
+  /* stores & reels: two-up editorial */
+  .duo{display:grid;grid-template-columns:1.35fr .65fr;gap:0;border-top:1px solid var(--rule);padding-top:18px}
+  .duo__a{padding-inline-end:24px;border-inline-end:1px solid var(--hair)}
+  .duo__b{padding-inline-start:24px}
+  .storelist{display:grid;gap:0}
+  .store{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:14px}
+  .store b{font-weight:600}
+  .store .c{font-size:11.5px;color:var(--grey)}
+  .store .rate{margin-inline-start:auto;font-family:'Chivo Mono',monospace;font-size:11.5px;color:var(--red)}
+  .reel{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--hair);font-size:13px}
+  .reel .pl{font-family:'Chivo Mono',monospace;font-size:10px;color:var(--grey);padding-top:3px}
+  .reel .t{line-height:1.4}
+  .reel .d{margin-inline-start:auto;font-size:11px;color:var(--grey);white-space:nowrap}
+
+  /* offer */
+  .offer{border-top:2px solid var(--rule);border-bottom:2px solid var(--rule);padding:24px 0;display:grid;grid-template-columns:repeat(12,1fr);gap:0}
+  .offer__t{grid-column:1 / 8;padding-inline-end:24px;border-inline-end:1px solid var(--hair)}
+  .offer__t h2{font-family:'Amiri',serif;font-size:clamp(24px,3.4vw,42px);line-height:1.32;font-weight:700}
+  .offer__t h2 em{font-style:italic;color:var(--red)}
+  .offer__t p{font-size:14px;margin-top:10px;max-width:48ch;color:#33332e}
+  .offer__b{grid-column:8 / 13;padding-inline-start:24px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+  .offer__b .btn{background:var(--ink);color:var(--news);padding:11px 18px;font-size:13px;font-weight:600;text-align:center}
+  .offer__b .btn--out{background:none;color:var(--ink);border:1px solid var(--ink)}
+  .offer__b .fine{font-size:10.5px;color:var(--grey);line-height:1.6}
+
+  /* footer */
+  footer{border-top:1px solid var(--rule);padding:26px 0 22px;margin-top:26px}
+  .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:24px}
+  .foot h4{font-family:'Archivo',sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin-bottom:9px}
+  .foot p{font-size:12.5px;color:#3a3a34;max-width:32ch}
+  .foot ul{list-style:none;display:grid;gap:5px;font-size:12.5px}
+  .colophon{grid-column:1 / -1;border-top:1px solid var(--hair);margin-top:20px;padding-top:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:10.5px;color:var(--grey);letter-spacing:.06em}
+
+  @media(max-width:900px){
+    .front{grid-template-columns:minmax(0,1fr)}
+    .front__lede{grid-column:1 / -1;border-inline-end:none;padding-inline-end:0}
+    .front__side{grid-column:1 / -1;padding-inline-start:0;margin-top:20px;border-top:2px solid var(--rule);padding-top:16px}
+    .index{columns:1}
+    .spread__fig,.spread__txt{grid-column:1 / -1;padding:0}
+    .spread__txt{padding-top:16px;border-inline-start:none}
+    .duo{grid-template-columns:minmax(0,1fr)}
+    .duo__a{padding-inline-end:0;border-inline-end:none}
+    .duo__b{padding-inline-start:0;margin-top:18px;border-top:1px solid var(--rule);padding-top:16px}
+    .offer{grid-template-columns:minmax(0,1fr)}
+    .offer__t{grid-column:1 / -1;border-inline-end:none;padding-inline-end:0}
+    .offer__b{grid-column:1 / -1;padding-inline-start:0;margin-top:16px}
+    .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .lede__body{column-count:1}
+    .spread__txt p{column-count:1}
+  }
+  @media(max-width:560px){
+    .masthead__mid{flex-wrap:wrap;gap:10px;row-gap:6px}
+    .masthead__mid .ar{padding-bottom:0;font-size:15px;line-height:1.5}
+    .masthead__mid .meta{margin-inline-start:0;text-align:start}
+    .foot{grid-template-columns:minmax(0,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="page">
+    <div class="masthead__top">
+      <span class="date">الثلاثاء · ١٥ ديسمبر ٢٠٢٦ · القاهرة</span>
+      <span class="sub">سوق الثقة</span>
+      <nav class="nav">
+        <a href="#index">الأقسام</a>
+        <a href="#ads">الإعلانات</a>
+        <a href="#stores">المتاجر</a>
+        <a href="#reels">ريلز</a>
+        <a href="#offer">الباقات</a>
+      </nav>
+    </div>
+    <div class="masthead__mid">
+      <img src="https://tridomx.com/logo.png" alt="TRIDOMX">
+      <h1>TRIDOMX<span>.</span></h1>
+      <div class="ar serif">أول موقع موثق في مصر — بيع وشراء بأمان</div>
+      <div class="meta">العدد ٠٠١<br>سجل موثق · TRIDOMX</div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <div class="front">
+    <div class="front__lede">
+      <div class="kicker">الملف الرئيسي — سوق الثقة</div>
+      <h2>أمانك أولاً: كيف تُوثَّق كل صفقة قبل أن تبدأ</h2>
+      <p class="dek">وثق حسابك • افتح متجرك • اجذب عملاءك وشاركهم منتجاتك. سوق آمن وواضح للإعلانات، المتاجر، الريلز، والدعم داخل مصر.</p>
+      <div class="byline">
+        <span>تحرير TRIDOMX</span><span>·</span><span>سوق الثقة</span><span>·</span><span>قراءة ٣ دقائق</span>
+      </div>
+      <div class="lede__body">
+        <p>السجل هو الفكرة: كل إعلان يُنشر على TRIDOMX يحمل هوية بائعه، ومتجره، ومدينته، وتاريخ النشر، وحالة التوثيق. لا يوجد إعلان بلا مصدر، ولا صفقة بلا طرفين معروفين.</p>
+        <p>في هذا العدد نعرض الأقسام الأربعتاشر كما تظهر في السوق الآن، ثم نفتح سجل إعلانات VIP بأسعارها وتواريخها، ونُدرج المتاجر النشطة وأرقامها، وننتهي بعرض الإطلاق: وثّق حسابك واحصل على المميزات مجاناً — عدد محدود.</p>
+        <p>القراءة هنا مثل القراءة في سجل عام: الصفوف مرقّمة، والأرقام كما هي، والتوثيق ظاهر في كل صف بدل أن يكون وعدًا في الترويسة.</p>
+      </div>
+    </div>
+
+    <aside class="front__side">
+      <div class="side__box">
+        <h3>في هذا العدد</h3>
+        <ul class="side__list">
+          <li><span class="n">01</span><a href="#index">الأقسام — فهرس كامل</a></li>
+          <li><span class="n">02</span><a href="#ads">إعلانات VIP — سجل بالأسعار</a></li>
+          <li><span class="n">03</span><a href="#stores">المتاجر النشطة</a></li>
+          <li><span class="n">04</span><a href="#reels">ريلز</a></li>
+          <li><span class="n">05</span><a href="#offer">عرض الإطلاق</a></li>
+        </ul>
+      </div>
+      <div class="side__box">
+        <h3>مؤشر الثقة</h3>
+        <div class="trustline">
+          <div><span>حسابات موثقة</span><b>نشط</b></div>
+          <div><span>متاجر منظمة</span><b>نشط</b></div>
+          <div><span>تواصل آمن</span><b>نشط</b></div>
+        </div>
+      </div>
+      <div class="side__box">
+        <h3>ابحث في السجل</h3>
+        <div class="searchbar">
+          <select aria-label="المحافظة">
+            <option>كل المدن</option>
+            <option>القاهرة</option>
+            <option>البحر الأحمر</option>
+            <option>الغردقة</option>
+          </select>
+          <input type="search" placeholder="سيارات، عقارات..." aria-label="بحث">
+          <button>بحث</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section id="index">
+    <div class="sec__head">
+      <span class="n">01</span>
+      <h2>الأقسام</h2>
+      <span class="note">فهرس · ١٤ قسم</span>
+    </div>
+    <div class="index" id="indexList"></div>
+  </section>
+
+  <section id="ads">
+    <div class="sec__head">
+      <span class="n">02</span>
+      <h2>إعلانات VIP 💎</h2>
+      <span class="note">سجل الإعلانات · إعلانات حصرية من مشتركي باقة VIP</span>
+    </div>
+
+    <figure class="spread">
+      <div class="spread__fig">
+        <img src="https://res.cloudinary.com/dfhixrtlq/image/upload/q_auto,f_auto,w_800/souq-images/fncnxhav5jliiigur0iq.jpg" alt="بيجامه قطيفه">
+        <figcaption>بيجامه قطيفه — من متجر موثق، الغردقة، البحر الأحمر. صورة الإعلان كما تظهر في السوق.</figcaption>
+      </div>
+      <div class="spread__txt">
+        <div class="kicker">إعلان مميز · VIP</div>
+        <h3>بيجامه قطيفه</h3>
+        <div class="price">500.00 <small>EGP</small><s>550.00</s></div>
+        <p>إعلان مميز من متجر موثق: خصم ٩٪ على السعر الأصلي، ووفر ٥٠ جنيه. التواصل مع البائع آمن داخل المنصة، والإعلان محفوظ في سجل المتجر بتاريخ ١٥‏/١٢‏/٢٠٢٦.</p>
+        <div class="facts">
+          <div class="fact"><span>المدينة</span><b>الغردقة</b></div>
+          <div class="fact"><span>المحافظة</span><b>البحر الأحمر</b></div>
+          <div class="fact"><span>الحالة</span><b>موثق · مميز</b></div>
+          <div class="fact"><span>التفاعل</span><b>♥ 4 · 💬 40</b></div>
+          <div class="fact"><span>تاريخ النشر</span><b>١٥‏/١٢‏/٢٠٢٦</b></div>
+          <div class="fact"><span>المصدر</span><b>من متجر</b></div>
+        </div>
+      </div>
+    </figure>
+
+    <table class="table" style="margin-top:26px">
+      <thead>
+        <tr>
+          <th class="id">المعرّف</th><th></th><th>الإعلان</th><th>المدينة</th><th>السعر</th><th>الحالة</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </section>
+
+  <section id="stores">
+    <div class="sec__head">
+      <span class="n">03</span>
+      <h2>المتاجر</h2>
+      <span class="note">واجهات منظمة لبائعين نشطين وموثوقين</span>
+    </div>
+    <div class="duo">
+      <div class="duo__a">
+        <div class="storelist" id="storeList"></div>
+      </div>
+      <div class="duo__b">
+        <div class="kicker" style="margin-bottom:10px">ريلز · مشاهدة سريعة</div>
+        <div id="reelList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reels" style="display:none"><!-- reels rendered in the duo above --></section>
+
+  <section id="offer">
+    <div class="offer">
+      <div class="offer__t">
+        <div class="kicker">عرض الإطلاق</div>
+        <h2>وثّق حسابك واحصل على <em>المميزات مجاناً</em> — عدد محدود</h2>
+        <p>سجّل دخولك أو أنشئ حسابًا مجانيًا عشان تحفظ إعلاناتك، تراسل البائعين، وتظهر بثقة أكبر داخل TRIDOMX. دقيقة واحدة وتبدأ تستخدم السوق بذكاء.</p>
+      </div>
+      <div class="offer__b">
+        <a class="btn" href="#">إنشاء حساب مجاني</a>
+        <a class="btn btn--out" href="#">تسجيل الدخول</a>
+        <div class="fine">يشمل: باقة بريميوم · متجر احترافي · ميزة المتابعة · احفظ إعلاناتك المفضلة · تواصل مع البائعين أسرع · ابنِ ثقة لحسابك.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <div>
+        <h4>TRIDOMX</h4>
+        <p>مستقبل التجارة الموثقة. سوق آمن وواضح للإعلانات، المتاجر، الريلز، والدعم داخل مصر.</p>
+      </div>
+      <div>
+        <h4>السوق</h4>
+        <ul><li><a href="#">الإعلانات</a></li><li><a href="#">المتاجر</a></li><li><a href="#">الباقات</a></li><li><a href="#">دليل البيع والشراء</a></li></ul>
+      </div>
+      <div>
+        <h4>الدعم</h4>
+        <ul><li><a href="#">من نحن</a></li><li><a href="#">كيف يعمل</a></li><li><a href="#">اتصل بنا</a></li><li><a href="#">الأمان</a></li></ul>
+      </div>
+      <div>
+        <h4>المناطق</h4>
+        <ul><li>القاهرة</li><li>البحر الأحمر</li><li>الغردقة</li><li>كل المدن</li></ul>
+      </div>
+      <div class="colophon">
+        <span>سوق الثقة — بيع وشراء بأمان</span>
+        <span>TRIDOMX · سجل موثق · العدد ٠٠١</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  var IMG = "https://res.cloudinary.com/dfhixrtlq/image/upload/q_auto,f_auto,w_200/";
+
+  var cats = ["عقارات","المركبات","سياحة و سفر","خدمات طبية","الالكترونيات","أجهزة كهربائية","موضة و جمال","الأثاث منزلى و مكتبى","وظائف","حيوانات و طيور","خدمات","كتب و تعليم","هوايات و رياضة و مناسبات","مأكولات و مشروبات"];
+
+  var rows = [
+    {n:"بيجامه قطيفه", p:"500.00", img:"souq-images/fncnxhav5jliiigur0iq.jpg", city:"الغردقة", st:"موثق · خصم 9%", red:true, sub:"من متجر · البحر الأحمر"},
+    {n:"بيجامه قطيفه 3 قطع", p:"650.00", img:"souq-images/nyuht5no37xdda3r4v7d.jpg", city:"الغردقة", st:"موثق", sub:"من متجر · البحر الأحمر"},
+    {n:"ميلتون", p:"570.00", img:"souq-images/mssj5n15def0no2et7yo.jpg", city:"البحر الأحمر", st:"مميز", sub:"من متجر"},
+    {n:"بيجامه هايدى وشين مستورد", p:"650.00", img:"souq-images/rc6onv2mxwxmbmzv4dzn.jpg", city:"الغردقة", st:"موثق", sub:"من متجر"},
+    {n:"جاكت تريكو بادى و بنطلون", p:"830.00", img:"souq-images/zmiuwsfxbkgq81sgql1f.jpg", city:"الغردقة", st:"VIP", sub:"من متجر"},
+    {n:"بولار بناتى بطانيه تحفه", p:"220.00", img:"souq-images/cxnw0malvjw4desn6mj3.jpg", city:"البحر الأحمر", st:"مميز", sub:"من متجر"},
+    {n:"بيجامه ميلتون مبطن ولادى", p:"550.00", img:"souq-images/gt4gmnumo1etpjmvujbv.jpg", city:"البحر الأحمر", st:"موثق", sub:"من متجر"},
+    {n:"بوش ثلاجة 581 لتر نو فروست KDN76XI3E9", p:"51,700.00", img:"souq-images/ljhxiouwlwerwg1wndhb.jpg", city:"القاهرة", st:"VIP", sub:"بيت الأجهزة"},
+    {n:"هونر X7e 128 جيجا / رام 6 جيجا", p:"13,200.00", img:"souq-images/nvqrhj8hq5ztk3d7ngsx.jpg", city:"القاهرة", st:"من متجر", sub:"بيت الأجهزة"},
+    {n:"هونر 600 256 جيجا / رام 8 جيجا — 5G", p:"30,250.00", img:"souq-images/j8viu7trfkqenwk5zhb3.jpg", city:"القاهرة", st:"من متجر", sub:"بيت الأجهزة"}
+  ];
+
+  var stores = [
+    {n:"بيت الأجهزة", c:"القاهرة", p:3, r:"5.0"},
+    {n:"مروة ادهم محمود", c:"البحر الأحمر", p:5, r:"0.0"},
+    {n:"Selen", c:"القاهرة", p:37, r:"2.0"},
+    {n:"المتجر", c:"البحر الأحمر", p:11, r:"5.0"},
+    {n:"Mero Store", c:"الغردقة", p:3, r:"5.0"}
+  ];
+
+  var reels = [
+    {t:"للايجار اليومي داخل فيلا منفصله", d:"١ يوليو", v:1},
+    {t:"تجريبى", d:"٨ نوفمبر", v:4},
+    {t:"تجريبى", d:"٨ نوفمبر", v:4},
+    {t:"تجريبي", d:"٦ نوفمبر", v:0},
+    {t:"اعلان", d:"٦ نوفمبر", v:5}
+  ];
+
+  document.getElementById('indexList').innerHTML = cats.map(function(c,i){
+    return '<a class="index__row" href="#ads"><span class="no">'+String(i+1).padStart(2,'0')+'</span><span class="t">'+c+'</span><span class="dots"></span><span class="c">'+(i+1)+'</span></a>';
+  }).join('');
+
+  document.getElementById('tableBody').innerHTML = rows.map(function(r,i){
+    return '<tr>'
+      +'<td class="id">'+String(i+1).padStart(3,'0')+'</td>'
+      +'<td class="thumb"><img src="'+IMG+r.img+'" alt="'+r.n+'" loading="lazy"></td>'
+      +'<td class="name">'+r.n+'<small>'+r.sub+'</small></td>'
+      +'<td class="city">'+r.city+'</td>'
+      +'<td class="price">'+r.p+' <span style="font-size:10px;color:#6A6A64">EGP</span></td>'
+      +'<td class="state"><span class="badge '+(r.red?'badge--red':'badge--solid')+'">'+r.st+'</span></td>'
+      +'</tr>';
+  }).join('');
+
+  document.getElementById('storeList').innerHTML = stores.map(function(s){
+    return '<div class="store"><b>'+s.n+'</b><span class="c">'+s.c+' · '+s.p+' منتج</span><span class="rate">'+s.r+' ★</span></div>';
+  }).join('');
+
+  document.getElementById('reelList').innerHTML = reels.map(function(r){
+    return '<div class="reel"><span class="pl">▶</span><span class="t">'+r.t+'</span><span class="d">'+r.d+' · '+r.v+'</span></div>';
+  }).join('');
+</script>
+</body>
+</html>
