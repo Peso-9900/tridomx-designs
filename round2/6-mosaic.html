@@ -34,6 +34,7 @@ p{margin:0}ul{margin:0;padding:0;list-style:none}
   padding-block:clamp(30px,6vw,60px) clamp(26px,4vw,46px)}
 .hero .badge{display:inline-block;font-size:11.5px;color:#E8D19A;border:1px solid rgba(201,162,39,.5);padding:5px 14px;border-radius:2px;margin-bottom:14px;align-self:flex-start}
 .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero h1.vis{position:static;width:auto;height:auto;overflow:visible;clip:auto;font-size:clamp(42px,12.5vw,70px);color:#E8D19A;text-shadow:0 4px 16px rgba(0,0,0,.85);margin:0 0 8px}
 .hero .sub{max-width:560px;font-size:clamp(13.5px,1.9vw,16px);color:#EDE4D2;text-shadow:0 1px 3px rgba(0,0,0,.85)}
 .search{display:flex;gap:8px;max-width:600px;margin-top:18px;flex-wrap:wrap}
 .search select,.search input,.search button{font-family:inherit;font-size:12.5px;border-radius:3px;padding:11px 13px;outline:none;
@@ -127,7 +128,7 @@ footer{margin-top:clamp(24px,4vw,48px);padding-block:clamp(22px,3.6vw,40px);bord
 </header>
 <main id="top">
   <section class="hero wrap">
-    <h1>سوق الثقة — TRIDOMX</h1>
+    <h1>سوق الثقة</h1>
     <span class="badge">أول موقع موثق في مصر</span>
     <p class="sub">وثّق حسابك • افتح متجرك • اجذب عملاءك وشاركهم منتجاتك. سوق آمن وواضح للإعلانات والمتاجر والريلز والدعم داخل مصر.</p>
     <form class="search" onsubmit="return false">
@@ -218,6 +219,8 @@ footer{margin-top:clamp(24px,4vw,48px);padding-block:clamp(22px,3.6vw,40px);bord
 <script>
 (function(){
   var cv=document.getElementById('mosaic'), sheen=document.getElementById('sheen');
+  var h1=document.querySelector('.hero h1');
+  if(h1&&document.documentElement.clientWidth<700)h1.classList.add('vis');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var PAL=['#1B3A57','#225F5F','#6B3A28','#3A3226','#23303A','#4A3A2A','#2A4A5A'];
   function paint(){
@@ -237,24 +240,33 @@ footer{margin-top:clamp(24px,4vw,48px);padding-block:clamp(22px,3.6vw,40px);bord
     var mx=mc.getContext('2d');
     mx.fillStyle='#000'; mx.fillRect(0,0,mc.width,mc.height);
     mx.fillStyle='#fff'; mx.textAlign='center'; mx.direction='rtl'; mx.textBaseline='alphabetic';
-    var hs=Math.min(w*0.175, 250);
+    var hs=Math.min(w<700?w*0.26:w*0.175, 250);
     mx.font='700 '+Math.round(hs)+'px "Reem Kufi", sans-serif';
     var tw=mx.measureText('سوق الثقة').width;
     if(tw>w*0.82){hs=hs*w*0.82/tw; mx.font='700 '+Math.round(hs)+'px "Reem Kufi", sans-serif';}
-    mx.fillText('سوق الثقة', w/2, heroTop+heroH*0.46);
+    if(w>=700) mx.fillText('سوق الثقة', w/2, heroTop+heroH*0.46);
     var hc=document.createElement('canvas'); hc.width=w; hc.height=mc.height;
     var hx=hc.getContext('2d');
     hx.fillStyle='#000'; hx.fillRect(0,0,hc.width,hc.height);
     hx.textAlign='center'; hx.direction='rtl'; hx.textBaseline='alphabetic';
-    hx.font=mx.font; hx.lineJoin='round'; hx.lineWidth=Math.round(w*0.013);
+    hx.font=mx.font; hx.lineJoin='round'; hx.lineWidth=Math.round(w<700?w*0.008:w*0.013);
     hx.strokeStyle='#fff'; hx.strokeText('سوق الثقة', w/2, heroTop+heroH*0.46);
     var md=mx.getImageData(0,0,mc.width,mc.height).data;
     var hd=hx.getImageData(0,0,hc.width,hc.height).data;
-    var T=w<700?16:25, G=3;
+    var T=w<700?12:25, G=3;
     for(var y=0;y<h;y+=T+G){
       for(var xx=0;xx<w;xx+=T+G){
-        var cx=xx+(T>>1), cy=y+(T>>1), isText=false, isHalo=false;
-        if(cy<mc.height&&cx<mc.width){var idx=((cy|0)*mc.width+(cx|0))*4; isText=md[idx]>128; isHalo=hd[idx]>128;}
+        var cx=xx+(T>>1), cy=y+(T>>1), isText=false, isHalo=false, cov=0, hcov=0, ns=0;
+        for(var sy=0;sy<3;sy++)for(var sx=0;sx<3;sx++){
+          var px=xx+(sx+1)*T/4, py=y+(sy+1)*T/4;
+          if(py<mc.height&&px<mc.width){
+            var idx=((py|0)*mc.width+(px|0))*4;
+            if(md[idx]>128)cov++;
+            if(hd[idx]>128)hcov++;
+            ns++;
+          }
+        }
+        if(ns){isText=cov/ns>0.34; isHalo=hcov/ns>0.2;}
         var col;
         if(isText){col=((xx/T|0)+(y/T|0))%5===0?'#F7E9C2':'#E4C169';}
         else if(isHalo){col='#0E0B09';}
